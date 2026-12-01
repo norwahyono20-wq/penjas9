@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASAS Gasal Penjaskes Kelas 4 MI - LP Ma'arif NU Kudus (2026/2027)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & VARIABLES (NU Emerald & Fresh Sports Theme)
+       Mandiri tanpa ketergantungan eksternal (Offline-ready & GitHub Pages ready)
+       ========================================================================== */
+    :root {
+      --primary: #047857;       /* Hijau Zamrud Ma'arif */
+      --primary-dark: #065f46;
+      --primary-light: #d1fae5;
+      --primary-soft: #ecfdf5;
+      --accent: #d97706;        /* Emas / Amber hangat */
+      --accent-light: #fef3c7;
+      --sky: #0284c7;
+      --sky-light: #e0f2fe;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --bg-body: #f0fdf4;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 6px rgba(4, 120, 87, 0.08);
+      --shadow-md: 0 8px 24px rgba(4, 120, 87, 0.12);
+      --font-sans: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: linear-gradient(160deg, #ecfdf5 0%, #f8fafc 55%, #e0f2fe 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       HEADER & TOP BAR
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 65%, #059669 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      box-shadow: 0 4px 14px rgba(6, 78, 59, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: #a7f3d0;
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.warning {
+      background: #b91c1c;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* ==========================================================================
+       BUTTONS & UTILITIES
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-accent:hover {
+      background: #b45309;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-soft);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 7px 13px;
+      font-size: 0.85rem;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(4, 120, 87, 0.12);
+      padding: 24px;
+    }
+
+    /* ==========================================================================
+       WELCOME / STUDENT LOGIN SCREEN
+       ========================================================================== */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .welcome-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-banner {
+      background: linear-gradient(145deg, #065f46 0%, #047857 50%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner p {
+      color: #d1fae5;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .spec-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .spec-item {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: #a7f3d0;
+    }
+
+    .spec-item strong {
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+      font-family: inherit;
+      transition: border-color 0.15s;
+      background: #f8fafc;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+    }
+
+    /* ==========================================================================
+       EXAM WORKSPACE LAYOUT
+       ========================================================================== */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Section Tabs */
+    .section-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      background: #ffffff;
+      padding: 8px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #e2e8f0;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(4, 120, 87, 0.22);
+    }
+
+    .tab-btn .badge-count {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid #e2e8f0;
+    }
+
+    .q-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+
+    .q-meta-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .meta-chip.cog {
+      background: var(--sky-light);
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .q-visual-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .q-visual-box svg {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .q-visual-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-style: italic;
+      text-align: center;
+    }
+
+    .q-table {
+      width: 100%;
+      max-width: 520px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .q-table th {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .q-table td {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .q-table tr:nth-child(even) td {
+      background: #f0fdf4;
+    }
+
+    .q-stem {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.65;
+    }
+
+    /* Multiple Choice Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #ffffff;
+    }
+
+    .option-item:hover {
+      border-color: #6ee7b7;
+      background: var(--primary-soft);
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 3px 10px rgba(4, 120, 87, 0.12);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .option-text {
+      padding-top: 3px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    /* Short Answer & Essay Inputs */
+    .isian-box {
+      background: #f8fafc;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .isian-input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .uraian-textarea {
+      width: 100%;
+      min-height: 125px;
+      padding: 14px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .uraian-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Interactive Drawing Canvas for Uraian No. 3 (Lapangan Rounders) */
+    .sketch-pad-wrap {
+      margin-top: 14px;
+      background: #f0fdf4;
+      border: 1.5px dashed var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .sketch-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    #roundersCanvas {
+      background: #ffffff;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: 280px;
+      margin: 0 auto;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Question Footer Controls */
+    .q-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1.5px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ragu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
+      color: #92400e;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 1.5px solid #fcd34d;
+      user-select: none;
+    }
+
+    /* Sidebar Navigation Grid */
+    .nav-panel {
+      position: sticky;
+      top: 84px;
+    }
+
+    .nav-section-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 14px 0 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .nav-num {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: all 0.12s;
+    }
+
+    .nav-num:hover {
+      border-color: var(--primary);
+    }
+
+    .nav-num.answered {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .nav-num.ragu {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .nav-num.current {
+      outline: 3px solid #0284c7;
+      outline-offset: 1px;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.76rem;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* ==========================================================================
+       RESULTS & TEACHER KISI-KISI VIEW
+       ========================================================================== */
+    .score-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 720px) {
+      .score-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: var(--primary-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      margin: 0 auto;
+    }
+
+    .score-circle .num {
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-circle .lbl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .stat-box h4 {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-box .val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .review-card.correct {
+      border-left: 6px solid #10b981;
+    }
+
+    .review-card.wrong {
+      border-left: 6px solid #ef4444;
+    }
+
+    .review-card.essay {
+      border-left: 6px solid #0284c7;
+    }
+
+    .kisi-table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    .kisi-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .kisi-table th {
+      background: #064e3b;
+      color: #ffffff;
+      padding: 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .kisi-table td {
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+
+    .kisi-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Custom Modal (No alert/confirm) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Print Styles */
+    @media print {
+      .app-header, .no-print, .nav-panel, .section-tabs {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card, .review-card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <!-- Inline SVG Emblem Bola & Bintang Ma'arif -->
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="13" stroke="#ffffff" stroke-width="2.2"/>
+            <polygon points="16,8 18.4,13.2 24,13.8 19.8,17.6 21,23.2 16,20.2 11,23.2 12.2,17.6 8,13.8 13.6,13.2" fill="#fde047"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ASAS GASAL PENJASKES (PJOK) KELAS 4 MI</h1>
+          <p>LP Ma'arif NU Kabupaten Kudus • Tahun Pelajaran 2026/2027</p>
+        </div>
+      </div>
+
+      <div class="header-status">
+        <div id="studentBadge" class="hidden" style="font-size:0.84rem; background:rgba(255,255,255,0.14); padding:6px 12px; border-radius:999px;">
+          👤 <strong id="headerStudentName">Siswa</strong> (<span id="headerStudentClass">IV</span>)
+        </div>
+        <div id="timerBox" class="timer-pill hidden" title="Sisa Waktu Pengerjaan">
+          ⏱️ <span id="timerDisplay">90:00</span>
+        </div>
+        <button id="btnToggleTimer" class="btn btn-ghost hidden no-print" onclick="toggleTimerPause()">Jeda</button>
+        <button id="btnOpenTeacher" class="btn btn-ghost no-print" onclick="showView('teacher')">📋 Mode Guru & Kisi-Kisi</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ======================================================================
+         VIEW 1: HALAMAN IDENTITAS SISWA
+         ====================================================================== -->
+    <section id="viewWelcome">
+      <div class="welcome-grid">
+        <div class="hero-banner">
+          <div>
+            <span class="hero-tag">Kurikulum Merdeka • Fase B</span>
+            <h2>Asesmen Sumatif Akhir Semester (ASAS) Gasal</h2>
+            <p>Mata Pelajaran Pendidikan Jasmani, Olahraga, dan Kesehatan (Penjaskes) Kelas IV Madrasah Ibtidaiyah / Sekolah Dasar.</p>
+          </div>
+
+          <div>
+            <div class="spec-pills">
+              <div class="spec-item">
+                <span>Jumlah Total Soal</span>
+                <strong>50 Butir Soal</strong>
+              </div>
+              <div class="spec-item">
+                <span>Alokasi Waktu</span>
+                <strong>90 Menit</strong>
+              </div>
+              <div class="spec-item">
+                <span>Komposisi Bentuk Soal</span>
+                <strong>35 PG • 10 Isian • 5 Uraian</strong>
+              </div>
+              <div class="spec-item">
+                <span>Materi Pokok</span>
+                <strong>Gerak Dasar, Permainan, Senam, Silat & Irama</strong>
+              </div>
+            </div>
+            <p style="font-size:0.8rem; margin-top:14px; color:#a7f3d0;">
+              💡 Bacalah basmalah sebelum mulai mengerjakan, amati gambar dan tabel pada soal dengan teliti, serta periksa kembali jawabanmu sebelum menekan tombol selesai.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.25rem; color:var(--primary-dark); margin-bottom:4px;">Identitas Peserta Ujian</h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;">Lengkapi data dirimu terlebih dahulu sebelum memulai pengerjaan soal.</p>
+
+          <form id="loginForm" onsubmit="startExam(event)">
+            <div class="form-group">
+              <label for="inputNama">Nama Lengkap Siswa *</label>
+              <input type="text" id="inputNama" class="form-control" placeholder="Contoh: Ahmad Zaki Pratama" required />
+            </div>
+
+            <div class="form-group">
+              <label for="inputAbsen">Nomor Absen *</label>
+              <input type="number" id="inputAbsen" class="form-control" min="1" max="60" placeholder="Contoh: 12" required />
+            </div>
+
+            <div class="form-group">
+              <label for="selectKelas">Pilih Kelas *</label>
+              <select id="selectKelas" class="form-control" onchange="toggleManualClass()">
+                <option value="IV A">Kelas IV A</option>
+                <option value="IV B">Kelas IV B</option>
+                <option value="IV C">Kelas IV C</option>
+                <option value="MANUAL">Ketik Nama Kelas Manual...</option>
+              </select>
+            </div>
+
+            <div class="form-group hidden" id="manualClassGroup">
+              <label for="inputKelasManual">Nama Kelas Manual *</label>
+              <input type="text" id="inputKelasManual" class="form-control" placeholder="Contoh: IV Al-Khawarizmi" />
+            </div>
+
+            <div class="form-group">
+              <label for="inputMadrasah">Nama Madrasah / Sekolah (Opsional)</label>
+              <input type="text" id="inputMadrasah" class="form-control" placeholder="Contoh: MI NU Kudus" />
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
+              <button type="submit" class="btn btn-primary" style="width:100%; font-size:1.02rem; padding:13px;">
+                🚀 Mulai Mengerjakan Soal
+              </button>
+              <button type="button" class="btn btn-outline" style="width:100%;" onclick="showView('teacher')">
+                📚 Lihat Kisi-Kisi & Kunci Jawaban (Mode Guru)
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 2: HALAMAN PENGERJAAN SOAL
+         ====================================================================== -->
+    <section id="viewExam" class="hidden">
+      <!-- Tab Bagian Soal -->
+      <div class="section-tabs no-print">
+        <button id="tabPG" class="tab-btn active" onclick="jumpToSection('PG')">
+          I. Pilihan Ganda <span class="badge-count" id="countPG">0/35</span>
+        </button>
+        <button id="tabISIAN" class="tab-btn" onclick="jumpToSection('ISIAN')">
+          II. Isian Singkat <span class="badge-count" id="countISIAN">0/10</span>
+        </button>
+        <button id="tabURAIAN" class="tab-btn" onclick="jumpToSection('URAIAN')">
+          III. Uraian <span class="badge-count" id="countURAIAN">0/5</span>
+        </button>
+      </div>
+
+      <div class="exam-layout">
+        <!-- Area Soal Utama -->
+        <div class="card">
+          <div class="q-header">
+            <div class="q-number-badge" id="qBadgeTitle">Bagian I • Soal No. 1</div>
+            <div class="q-meta-tags">
+              <span class="meta-chip" id="qMetaMateri">Materi</span>
+              <span class="meta-chip cog" id="qMetaCog">Level C.1</span>
+            </div>
+          </div>
+
+          <!-- Wadah Ilustrasi SVG / Tabel (Muncul bila soal memiliki visual) -->
+          <div id="qVisualContainer" class="q-visual-box hidden"></div>
+
+          <!-- Teks Pertanyaan -->
+          <div class="q-stem" id="qStemText"></div>
+
+          <!-- Wadah Jawaban Dinamis (PG / Isian / Uraian) -->
+          <div id="qAnswerArea"></div>
+
+          <!-- Kontrol Navigasi Bawah Soal -->
+          <div class="q-footer no-print">
+            <button type="button" class="btn btn-outline" id="btnPrev" onclick="navigateQuestion(-1)">
+              ⬅️ Sebelumnya
+            </button>
+
+            <label class="ragu-toggle">
+              <input type="checkbox" id="chkRagu" onchange="toggleRagu()" style="width:16px; height:16px; accent-color:#d97706;" />
+              Ragu-ragu
+            </label>
+
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-primary" id="btnNext" onclick="navigateQuestion(1)">
+                Selanjutnya ➡️
+              </button>
+              <button type="button" class="btn btn-accent hidden" id="btnFinishExam" onclick="confirmFinishModal()">
+                ✅ Selesai & Kumpulkan
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel Navigasi Nomor Soal -->
+        <aside class="card nav-panel no-print">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.98rem; color:var(--primary-dark);">Navigasi Nomor Soal</strong>
+            <span id="totalAnsweredBadge" style="font-size:0.8rem; font-weight:700; color:var(--primary);">0 / 50 Dijawab</span>
+          </div>
+
+          <div class="nav-section-title">I. Pilihan Ganda (1–35)</div>
+          <div class="nav-grid" id="navGridPG"></div>
+
+          <div class="nav-section-title">II. Isian Singkat (1–10)</div>
+          <div class="nav-grid" id="navGridISIAN"></div>
+
+          <div class="nav-section-title">III. Uraian (1–5)</div>
+          <div class="nav-grid" id="navGridURAIAN"></div>
+
+          <div class="legend-row">
+            <span><i class="legend-dot" style="background:var(--primary);"></i>Sudah dijawab</span>
+            <span><i class="legend-dot" style="background:var(--accent);"></i>Ragu-ragu</span>
+            <span><i class="legend-dot" style="background:#ffffff; border:1px solid #94a3b8;"></i>Belum</span>
+          </div>
+
+          <button type="button" class="btn btn-accent" style="width:100%; margin-top:16px;" onclick="confirmFinishModal()">
+            🏁 Selesai Ujian
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 3: HALAMAN HASIL & PEMBAHASAN
+         ====================================================================== -->
+    <section id="viewResult" class="hidden">
+      <div class="score-banner">
+        <div>
+          <span class="hero-tag">Rekap Hasil Asesmen Sumatif Akhir Semester</span>
+          <h2 id="resStudentTitle" style="font-size:1.5rem; margin-bottom:6px;">Hasil Evaluasi Siswa</h2>
+          <p id="resStudentMeta" style="color:#d1fae5; font-size:0.92rem;"></p>
+          <p id="resPredicate" style="margin-top:10px; font-weight:700; font-size:1rem; color:#fde047;"></p>
+        </div>
+        <div class="score-circle">
+          <span class="num" id="resFinalScore">0</span>
+          <span class="lbl">NILAI AKHIR</span>
+        </div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="stat-box">
+          <h4>I. Pilihan Ganda (35 Soal • Maks 35 Poin)</h4>
+          <div class="val" id="resPGScore">0 / 35</div>
+          <p style="font-size:0.8rem; color:var(--text-muted);" id="resPGDetail">Benar: 0 | Salah: 0</p>
+        </div>
+        <div class="stat-box">
+          <h4>II. Isian Singkat (10 Soal • Maks 20 Poin)</h4>
+          <div class="val" id="resIsianScore">0 / 20</div>
+          <p style="font-size:0.8rem; color:var(--text-muted);" id="resIsianDetail">Benar: 0 | Salah: 0</p>
+        </div>
+        <div class="stat-box">
+          <h4>III. Uraian (5 Soal • Maks 15 Poin)</h4>
+          <div class="val" id="resUraianScore">0 / 15</div>
+          <p style="font-size:0.8rem; color:var(--text-muted);">Penilaian rubrik otomatis & mandiri</p>
+        </div>
+        <div class="stat-box">
+          <h4>Total Skor Mentah (Konversi 100)</h4>
+          <div class="val" id="resRawScore">0 / 70</div>
+          <p style="font-size:0.8rem; color:var(--text-muted);">Rumus: (Skor ÷ 70) × 100</p>
+        </div>
+      </div>
+
+      <!-- Ringkasan Per Materi -->
+      <div class="card" style="margin-bottom:22px;">
+        <h3 style="font-size:1.12rem; color:var(--primary-dark); margin-bottom:12px;">📊 Analisis Penguasaan per Materi Pokok</h3>
+        <div id="materiSummaryList" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;"></div>
+      </div>
+
+      <!-- Tombol Aksi Ekspor & Cetak -->
+      <div class="card no-print" style="margin-bottom:22px; display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;">
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF Hasil</button>
+          <button type="button" class="btn btn-outline" onclick="downloadTXT()">📄 Download Rekap (.txt)</button>
+          <button type="button" class="btn btn-outline" onclick="downloadCSV()">📊 Download Rekap Excel (.csv)</button>
+        </div>
+        <button type="button" class="btn btn-danger" onclick="resetApp()">🔄 Ulangi Ujian Baru</button>
+      </div>
+
+      <!-- Pembahasan Lengkap 50 Soal -->
+      <div class="card">
+        <h3 style="font-size:1.2rem; color:var(--primary-dark); margin-bottom:6px;">📝 Pembahasan & Kunci Jawaban Lengkap (50 Soal)</h3>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;">
+          Pada bagian Uraian (No. 1–5), guru atau siswa dapat menyesuaikan skor rubrik (0–3 poin per soal) jika jawaban sudah sesuai makna namun menggunakan redaksi kalimat berbeda.
+        </p>
+        <div id="reviewListContainer"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VIEW 4: MODE GURU (KISI-KISI LENGKAP & KUNCI JAWABAN)
+         ====================================================================== -->
+    <section id="viewTeacher" class="hidden">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+          <div>
+            <span class="hero-tag" style="background:var(--primary-light); color:var(--primary-dark);">Dokumen Perangkat Asesmen Guru</span>
+            <h2 style="font-size:1.35rem; color:var(--primary-dark);">Kisi-Kisi & Kunci Jawaban ASAS Gasal Penjaskes Kelas 4</h2>
+            <p style="font-size:0.88rem; color:var(--text-muted);">LP Ma'arif NU Kabupaten Kudus • Kurikulum Merdeka • Total 50 Soal (PG: 35, Isian: 10, Uraian: 5)</p>
+          </div>
+          <div style="display:flex; gap:8px;" class="no-print">
+            <button type="button" class="btn btn-outline btn-sm" onclick="window.print()">🖨️ Cetak Kisi-Kisi</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="returnFromTeacher()">⬅️ Kembali ke Ujian</button>
+          </div>
+        </div>
+
+        <div style="background:var(--primary-soft); border:1px solid #a7f3d0; border-radius:12px; padding:14px; margin-bottom:16px; font-size:0.88rem;">
+          <strong>Elemen Capaian Pembelajaran Fase B:</strong> Keterampilan Gerak, Pengetahuan Gerak, Pemanfaatan Gerak (termasuk kebugaran dan hidup sehat), serta Pengembangan Karakter dan Internalisasi Nilai-nilai Profil Pelajar Pancasila (mandiri, gotong royong, dan pola perilaku hidup sehat).
+        </div>
+
+        <div class="kisi-table-wrap">
+          <table class="kisi-table">
+            <thead>
+              <tr>
+                <th>Bentuk</th>
+                <th>No.</th>
+                <th>Materi Pokok</th>
+                <th>Indikator Soal (Sesuai Kisi-Kisi)</th>
+                <th>Level</th>
+                <th>Kunci Jawaban & Rubrik</th>
+              </tr>
+            </thead>
+            <tbody id="teacherKisiBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       CUSTOM MODAL DIALOG (Pengganti alert/confirm)
+       ======================================================================== -->
+  <div id="customModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 id="modalTitle">Konfirmasi</h3>
+      <p id="modalBody">Apakah Anda yakin?</p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: BANK SOAL LENGKAP (50 SOAL), SVG INLINE, PENILAIAN & EKSPOR
+       ======================================================================== -->
+  <script>
+    /* --------------------------------------------------------------------------
+       1. BANK ILUSTRASI SVG INLINE (BERSIH, EDUKATIF, RESPONSIF)
+       -------------------------------------------------------------------------- */
+    const SVG_ASSETS = {
+      // PG No. 3 & 4: Anak (Bayu) melompati rintangan tali yang dibentangkan
+      lompatTaliRintangan: `
+        <svg width="460" height="200" viewBox="0 0 460 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="460" height="200" rx="12" fill="#ecfdf5"/>
+          <!-- Lapangan rumput -->
+          <rect x="0" y="155" width="460" height="45" fill="#86efac"/>
+          <line x1="0" y1="155" x2="460" y2="155" stroke="#16a34a" stroke-width="2"/>
+          <!-- Tiang Kiri & Kanan -->
+          <rect x="115" y="95" width="10" height="62" rx="3" fill="#78350f"/>
+          <rect x="335" y="95" width="10" height="62" rx="3" fill="#78350f"/>
+          <!-- Tali Rintangan Dibentangkan -->
+          <line x1="125" y1="112" x2="335" y2="112" stroke="#dc2626" stroke-width="4" stroke-dasharray="8 4"/>
+          <text x="230" y="176" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Rintangan Tali Dibentangkan</text>
+          <!-- Anak (Bayu) sedang melompat di udara -->
+          <g transform="translate(215, 34)">
+            <!-- Kepala -->
+            <circle cx="20" cy="14" r="11" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+            <path d="M10 11 Q20 2 30 11" fill="#1e293b"/>
+            <!-- Badan baju olahraga hijau -->
+            <rect x="11" y="26" width="18" height="26" rx="6" fill="#047857"/>
+            <!-- Tangan terayun -->
+            <line x1="11" y1="30" x2="-4" y2="20" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+            <line x1="29" y1="30" x2="44" y2="18" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+            <!-- Kaki tolakan satu kaki di depan, satu di belakang -->
+            <path d="M15 52 L2 66 L-8 62" fill="none" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M25 52 L38 60 L48 52" fill="none" stroke="#1e3a8a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <!-- Panah lintasan lompatan -->
+          <path d="M155 142 Q225 75 295 142" fill="none" stroke="#0284c7" stroke-width="2.5" stroke-dasharray="5 5"/>
+          <polygon points="295,142 286,138 291,131" fill="#0284c7"/>
+          <text x="62" y="32" font-size="13" font-weight="bold" fill="#064e3b">Bayu</text>
+        </svg>
+      `,
+
+      // PG No. 12: Lapangan Rounders Segi Lima + Pemukul + Base
+      lapanganRounders: `
+        <svg width="460" height="220" viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="460" height="220" rx="12" fill="#f0fdf4"/>
+          <!-- Segi lima lapangan rounders -->
+          <polygon points="230,26 340,95 298,192 162,192 120,95" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <!-- 5 Base -->
+          <rect x="221" y="18" width="18" height="18" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+          <text x="230" y="13" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Base III</text>
+          <rect x="331" y="86" width="18" height="18" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+          <text x="378" y="99" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Base II</text>
+          <rect x="289" y="183" width="18" height="18" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+          <text x="334" y="196" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Base I</text>
+          <rect x="111" y="86" width="18" height="18" rx="3" fill="#ffffff" stroke="#b91c1c" stroke-width="2.5"/>
+          <text x="80" y="99" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">Base IV</text>
+          <rect x="153" y="183" width="18" height="18" rx="3" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
+          <text x="118" y="196" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Base V / Home</text>
+          <!-- Tempat Pelambung (Bowler) -->
+          <circle cx="230" cy="118" r="10" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>
+          <text x="230" y="140" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Pelambung</text>
+          <!-- Pemukul & Bola di samping -->
+          <rect x="392" y="130" width="10" height="58" rx="5" transform="rotate(20 392 130)" fill="#b45309"/>
+          <circle cx="412" cy="182" r="8" fill="#ef4444"/>
+          <text x="405" y="206" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">Pemukul & Bola</text>
+        </svg>
+      `,
+
+      // PG No. 13 & Isian No. 5: Permainan Target Melempar Bola ke Susunan Kaleng/Botol
+      permainanTarget: `
+        <svg width="460" height="195" viewBox="0 0 460 195" xmlns="http://www.w3.org/2000/svg">
+          <rect width="460" height="195" rx="12" fill="#eff6ff"/>
+          <rect x="0" y="155" width="460" height="40" fill="#cbd5e1"/>
+          <!-- Anak melempar bola -->
+          <circle cx="95" cy="65" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <rect x="83" y="80" width="24" height="38" rx="6" fill="#0284c7"/>
+          <line x1="88" y1="118" x2="84" y2="155" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="102" y1="118" x2="112" y2="155" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="107" y1="88" x2="132" y2="75" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+          <!-- Bola meluncur lurus menuju sasaran -->
+          <circle cx="145" cy="73" r="8" fill="#ef4444"/>
+          <line x1="160" y1="75" x2="310" y2="105" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <polygon points="315,106 305,100 304,109" fill="#ef4444"/>
+          <!-- Meja & Susunan Kaleng / Botol Sasaran -->
+          <rect x="320" y="128" width="90" height="27" rx="4" fill="#92400e"/>
+          <!-- Piramida kaleng sasaran -->
+          <rect x="334" y="106" width="18" height="22" rx="2" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+          <rect x="356" y="106" width="18" height="22" rx="2" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+          <rect x="378" y="106" width="18" height="22" rx="2" fill="#f59e0b" stroke="#78350f" stroke-width="1.5"/>
+          <rect x="345" y="84" width="18" height="22" rx="2" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+          <rect x="367" y="84" width="18" height="22" rx="2" fill="#fbbf24" stroke="#78350f" stroke-width="1.5"/>
+          <rect x="356" y="62" width="18" height="22" rx="2" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+          <text x="365" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="#b91c1c">Sasaran / Kaleng</text>
+        </svg>
+      `,
+
+      // PG No. 15: Gerak Manipulatif Memukul dan Menangkap Bola Kecil
+      gerakManipulatifBola: `
+        <svg width="460" height="190" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg">
+          <rect width="460" height="190" rx="12" fill="#f0fdf4"/>
+          <rect x="0" y="152" width="460" height="38" fill="#86efac"/>
+          <!-- Pemain Pemukul (Kiri) -->
+          <circle cx="110" cy="60" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <rect x="98" y="75" width="24" height="38" rx="6" fill="#047857"/>
+          <line x1="103" y1="113" x2="98" y2="152" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="117" y1="113" x2="124" y2="152" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <!-- Tongkat Pemukul -->
+          <line x1="122" y1="85" x2="148" y2="62" stroke="#92400e" stroke-width="7" stroke-linecap="round"/>
+          <text x="110" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Memukul Bola</text>
+          <!-- Lintasan Bola -->
+          <path d="M155 62 Q230 25 315 76" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5 5"/>
+          <circle cx="322" cy="78" r="8" fill="#ef4444"/>
+          <!-- Pemain Penangkap (Kanan) -->
+          <circle cx="355" cy="60" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <rect x="343" y="75" width="24" height="38" rx="6" fill="#d97706"/>
+          <line x1="348" y1="113" x2="343" y2="152" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="362" y1="113" x2="368" y2="152" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="343" y1="84" x2="326" y2="78" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+          <text x="355" y="174" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">Menangkap Bola</text>
+        </svg>
+      `,
+
+      // PG No. 19: Gerakan Melempar Bola Mendatar (Setinggi Dada)
+      lemparMendatar: `
+        <svg width="460" height="190" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg">
+          <rect width="460" height="190" rx="12" fill="#f8fafc"/>
+          <rect x="0" y="152" width="460" height="38" fill="#cbd5e1"/>
+          <!-- Pelempar -->
+          <circle cx="115" cy="56" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <rect x="103" y="71" width="24" height="40" rx="6" fill="#047857"/>
+          <line x1="108" y1="111" x2="100" y2="152" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="122" y1="111" x2="134" y2="152" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <!-- Lengan lurus ke depan sejajar dada -->
+          <line x1="127" y1="82" x2="156" y2="82" stroke="#fed7aa" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="165" cy="82" r="8" fill="#ef4444"/>
+          <!-- Garis lurus mendatar sejajar dada -->
+          <line x1="180" y1="82" x2="365" y2="82" stroke="#0284c7" stroke-width="3" stroke-dasharray="8 4"/>
+          <polygon points="372,82 360,76 360,88" fill="#0284c7"/>
+          <text x="275" y="68" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Arah Lintasan Lurus Sejajar Dada</text>
+        </svg>
+      `,
+
+      // PG No. 21: Lompat Kangkang Melewati Peti Lompat
+      lompatKangkang: `
+        <svg width="460" height="205" viewBox="0 0 460 205" xmlns="http://www.w3.org/2000/svg">
+          <rect width="460" height="205" rx="12" fill="#fefce8"/>
+          <rect x="0" y="165" width="460" height="40" fill="#94a3b8"/>
+          <!-- Matras pendaratan -->
+          <rect x="270" y="153" width="140" height="14" rx="4" fill="#2563eb"/>
+          <!-- Peti Lompat -->
+          <rect x="185" y="108" width="75" height="57" rx="6" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+          <rect x="183" y="102" width="79" height="12" rx="4" fill="#dc2626"/>
+          <!-- Pesenam melompat dengan kedua kaki terbuka lebar ke samping -->
+          <g transform="translate(198, 25)">
+            <circle cx="24" cy="14" r="11" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+            <rect x="15" y="26" width="18" height="28" rx="6" fill="#047857"/>
+            <!-- Tangan bertumpu di peti lompat -->
+            <line x1="17" y1="36" x2="14" y2="76" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+            <line x1="31" y1="36" x2="34" y2="76" stroke="#fed7aa" stroke-width="5" stroke-linecap="round"/>
+            <!-- Kedua kaki membuka lebar (kangkang) -->
+            <line x1="16" y1="52" x2="-14" y2="72" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+            <line x1="32" y1="52" x2="62" y2="72" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <text x="222" y="186" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Peti Lompat & Matras</text>
+        </svg>
+      `,
+
+      // PG No. 23: Tabel Gerak Dasar Senam
+      tabelSenam: `
+        <table class="q-table">
+          <thead>
+            <tr>
+              <th style="width:60px;">No.</th>
+              <th>Contoh Pola Gerak Dominan</th>
+              <th>Keterangan Aktivitas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>Bertumpu</strong></td><td>Menahan berat badan dengan tangan/kaki</td></tr>
+            <tr><td>2</td><td><strong>Bergantung</strong></td><td>Menggantung pada palang sejajar/tunggal</td></tr>
+            <tr><td>3</td><td><strong>Keseimbangan</strong></td><td>Sikap kapal terbang & sikap lilin</td></tr>
+            <tr><td>4</td><td><strong>Putaran</strong></td><td>Guling ke depan dan guling ke belakang</td></tr>
+          </tbody>
+        </table>
+      `,
+
+      // PG No. 32: Gerak Berirama Ayunan Lengan ke Depan & Belakang
+      ayunanLenganIrama: `
+        <svg width="460" height="190" viewBox="0 0 460 190" xmlns="http://www.w3.org/2000/svg">
+          <rect width="460" height="190" rx="12" fill="#ecfdf5"/>
+          <rect x="0" y="155" width="460" height="35" fill="#6ee7b7"/>
+          <!-- Anak Senam Irama -->
+          <circle cx="230" cy="52" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <rect x="216" y="68" width="28" height="44" rx="7" fill="#047857"/>
+          <line x1="222" y1="112" x2="220" y2="155" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="238" y1="112" x2="240" y2="155" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <!-- Lengan diayun ke depan dan belakang -->
+          <line x1="216" y1="76" x2="178" y2="95" stroke="#fed7aa" stroke-width="5.5" stroke-linecap="round"/>
+          <line x1="244" y1="76" x2="282" y2="62" stroke="#fed7aa" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Panah ayunan depan-belakang -->
+          <path d="M168 72 Q162 96 184 112" fill="none" stroke="#d97706" stroke-width="2.5"/>
+          <polygon points="184,112 175,112 180,104" fill="#d97706"/>
+          <path d="M292 86 Q298 62 276 48" fill="none" stroke="#d97706" stroke-width="2.5"/>
+          <polygon points="276,48 285,48 280,56" fill="#d97706"/>
+          <text x="230" y="176" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Ayunan Lengan Mengikuti Irama</text>
+        </svg>
+      `,
+
+      // PG No. 35: Gerakan Berjalan di Atas Bangku Senam (Keseimbangan)
+      gerakDiAtasBangku: `
+        <svg width="460" height="195" viewBox="0 0 460 195" xmlns="http://www.w3.org/2000/svg">
+          <rect width="460" height="195" rx="12" fill="#f0f9ff"/>
+          <rect x="0" y="162" width="460" height="33" fill="#bae6fd"/>
+          <!-- Bangku Senam / Balok Titian -->
+          <rect x="90" y="128" width="280" height="14" rx="4" fill="#b45309"/>
+          <rect x="115" y="142" width="16" height="20" fill="#78350f"/>
+          <rect x="329" y="142" width="16" height="20" fill="#78350f"/>
+          <!-- Anak berjalan di atas bangku merentangkan kedua tangan -->
+          <circle cx="230" cy="44" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <rect x="218" y="59" width="24" height="36" rx="6" fill="#0284c7"/>
+          <!-- Kedua tangan terentang ke samping -->
+          <line x1="182" y1="68" x2="278" y2="68" stroke="#fed7aa" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Kaki menapak di atas bangku -->
+          <line x1="224" y1="95" x2="218" y2="128" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="236" y1="95" x2="244" y2="128" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <text x="230" y="182" text-anchor="middle" font-size="12" font-weight="bold" fill="#0369a1">Berjalan Lurus di Atas Bangku Senam</text>
+        </svg>
+      `,
+
+      // Isian No. 7: Sikap Kapal Terbang
+      sikapKapalTerbang: `
+        <svg width="460" height="195" viewBox="0 0 460 195" xmlns="http://www.w3.org/2000/svg">
+          <rect width="460" height="195" rx="12" fill="#ecfdf5"/>
+          <rect x="0" y="160" width="460" height="35" fill="#86efac"/>
+          <!-- Kaki tumpu berdiri tegak -->
+          <line x1="230" y1="96" x2="230" y2="160" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Badan membungkuk horizontal & kaki belakang lurus ke belakang -->
+          <line x1="150" y1="94" x2="310" y2="94" stroke="#047857" stroke-width="11" stroke-linecap="round"/>
+          <!-- Kepala menghadap depan -->
+          <circle cx="322" cy="90" r="12" fill="#fed7aa" stroke="#9a3412" stroke-width="1.5"/>
+          <!-- Kedua lengan terentang lebar menyerupai sayap -->
+          <line x1="245" y1="64" x2="265" y2="124" stroke="#fed7aa" stroke-width="5.5" stroke-linecap="round"/>
+          <text x="230" y="180" text-anchor="middle" font-size="12" font-weight="bold" fill="#065f46">Bertumpu Satu Kaki Menyerupai Pesawat</text>
+        </svg>
+      `,
+
+      // Uraian No. 1: 4 Perlengkapan Renang (A, B, C, D)
+      perlengkapanRenang: `
+        <svg width="520" height="190" viewBox="0 0 520 190" xmlns="http://www.w3.org/2000/svg">
+          <rect width="520" height="190" rx="12" fill="#e0f2fe"/>
+          <!-- Kotak A: Baju Renang -->
+          <rect x="14" y="16" width="114" height="158" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="71" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">A</text>
+          <path d="M52 54 L60 54 L64 64 L78 64 L82 54 L90 54 L94 82 L86 85 L84 72 L84 118 L73 118 L73 98 L69 98 L69 118 L58 118 L58 72 L56 85 L48 82 Z" fill="#047857"/>
+          <text x="71" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Perlengkapan A</text>
+
+          <!-- Kotak B: Pelampung -->
+          <rect x="140" y="16" width="114" height="158" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="197" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">B</text>
+          <circle cx="197" cy="86" r="28" fill="none" stroke="#f97316" stroke-width="13"/>
+          <circle cx="197" cy="86" r="28" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 12"/>
+          <text x="197" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Perlengkapan B</text>
+
+          <!-- Kotak C: Papan Renang -->
+          <rect x="266" y="16" width="114" height="158" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="323" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">C</text>
+          <path d="M303 65 Q323 48 343 65 L343 115 Q343 122 336 122 L310 122 Q303 122 303 115 Z" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+          <rect x="312" y="104" width="22" height="7" rx="3" fill="#ffffff"/>
+          <text x="323" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Perlengkapan C</text>
+
+          <!-- Kotak D: Kacamata Renang -->
+          <rect x="392" y="16" width="114" height="158" rx="10" fill="#ffffff" stroke="#0284c7" stroke-width="1.5"/>
+          <text x="449" y="36" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">D</text>
+          <ellipse cx="431" cy="86" rx="14" ry="10" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+          <ellipse cx="467" cy="86" rx="14" ry="10" fill="#38bdf8" stroke="#1e293b" stroke-width="2.5"/>
+          <line x1="445" y1="86" x2="453" y2="86" stroke="#1e293b" stroke-width="3"/>
+          <path d="M417 86 Q408 86 408 78" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <path d="M481 86 Q490 86 490 78" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <text x="449" y="152" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">Perlengkapan D</text>
+        </svg>
+      `
+    };
+
+    /* --------------------------------------------------------------------------
+       2. DATA 50 SOAL PRESISI SESUAI KISI-KISI PENJASKES KELAS 4 MI (HAL. 47-49)
+       -------------------------------------------------------------------------- */
+    const QUESTIONS = [
+      // ==================== BAGIAN I: PILIHAN GANDA (35 SOAL) ====================
+      {
+        id: 'PG_1', type: 'PG', num: 1,
+        materi: 'Pola Gerak Dasar Lokomotor',
+        indikator: 'Menyatakan jenis permainan bola besar',
+        cog: 'C.1',
+        stem: 'Contoh permainan bola besar yang dimainkan oleh dua regu dengan cara menendang bola untuk mencetak gol ke gawang lawan adalah ....',
+        options: ['Bulu tangkis', 'Sepak bola', 'Tenis meja', 'Bola kasti'],
+        answer: 1,
+        explanation: 'Sepak bola merupakan cabang olahraga permainan bola besar beregu yang dimainkan dengan cara menendang dan menggiring bola menggunakan kaki.'
+      },
+      {
+        id: 'PG_2', type: 'PG', num: 2,
+        materi: 'Pola Gerak Dasar Lokomotor',
+        indikator: 'Menyatakan gerakan lokomotor pada bola besar',
+        cog: 'C.1',
+        stem: 'Gerakan berpindah tempat saat berlari mengejar bola dan menggiring bola dalam permainan sepak bola termasuk pola gerak dasar ....',
+        options: ['Lokomotor', 'Nonlokomotor', 'Manipulatif', 'Keseimbangan statis'],
+        answer: 0,
+        explanation: 'Gerak lokomotor adalah gerak memindahkan tubuh dari satu tempat ke tempat lain, seperti berjalan, berlari, dan melompat.'
+      },
+      {
+        id: 'PG_3', type: 'PG', num: 3,
+        materi: 'Pola Gerak Dasar Lokomotor',
+        indikator: 'Disajikan gambar anak melewati rintangan tali yang dibentangkan, menyebutkan aktivitas Bayu dalam gambar',
+        cog: 'C.1',
+        visual: SVG_ASSETS.lompatTaliRintangan,
+        visualCaption: 'Gambar untuk soal nomor 3 dan 4',
+        stem: 'Perhatikan gambar di atas! Aktivitas gerak dasar lokomotor yang sedang dilakukan oleh Bayu adalah ....',
+        options: ['Merayap di bawah tali', 'Melompati rintangan tali', 'Berjalan mundur di atas garis', 'Menggulingkan badan di matras'],
+        answer: 1,
+        explanation: 'Pada gambar tampak Bayu melakukan tolakan untuk melompati rintangan tali yang dibentangkan di antara dua tiang.'
+      },
+      {
+        id: 'PG_4', type: 'PG', num: 4,
+        materi: 'Pola Gerak Dasar Lokomotor',
+        indikator: 'Menyatakan jumlah kaki yang dibuat tolakan dalam gambar',
+        cog: 'C.2',
+        visual: SVG_ASSETS.lompatTaliRintangan,
+        visualCaption: 'Gambar tolakan saat melompati rintangan tali',
+        stem: 'Berdasarkan gambar Bayu yang sedang melakukan gerakan melompat melewati rintangan tali tersebut, jumlah kaki yang digunakan sebagai tumpuan tolakan saat melompat adalah ....',
+        options: ['Satu kaki', 'Dua kaki bersamaan', 'Kedua tangan', 'Lutut dan kaki'],
+        answer: 0,
+        explanation: 'Dalam gerak dasar melompat (seperti melompati rintangan tali), tolakan dilakukan menggunakan tumpuan satu kaki terkuat, sedangkan meloncat menggunakan dua kaki.'
+      },
+      {
+        id: 'PG_5', type: 'PG', num: 5,
+        materi: 'Pola Gerak Dasar Lokomotor',
+        indikator: 'Menyebutkan tujuan melatih lompat tali',
+        cog: 'C.2',
+        stem: 'Tujuan utama berlatih gerakan melompat melewati rintangan tali secara rutin adalah untuk melatih kekuatan otot ....',
+        options: ['Leher dan bahu', 'Kaki dan tungkai', 'Jari-jari tangan', 'Perut bagian atas'],
+        answer: 1,
+        explanation: 'Gerakan melompat bertumpu pada tolakan dan pendaratan kaki sehingga sangat efektif melatih kekuatan serta kelincahan otot kaki/tungkai.'
+      },
+      {
+        id: 'PG_6', type: 'PG', num: 6,
+        materi: 'Pola Gerak Dasar Lokomotor',
+        indikator: 'Menyebutkan posisi badan ketika berlari condong ke depan',
+        cog: 'C.3',
+        stem: 'Saat melakukan latihan berlari cepat menuju garis finis agar laju tubuh lebih maksimal, sikap dan posisi badan yang benar adalah ....',
+        options: ['Membungkuk menyentuh tanah', 'Condong ke depan', 'Miring ke samping kiri', 'Ditarik condong ke belakang'],
+        answer: 1,
+        explanation: 'Posisi badan sedikit condong ke depan saat berlari membantu titik berat tubuh mendorong laju gerakan ke depan secara seimbang dan cepat.'
+      },
+      {
+        id: 'PG_7', type: 'PG', num: 7,
+        materi: 'Pola Gerak Dasar Lokomotor',
+        indikator: 'Menjelaskan aktivitas gerak berjalan',
+        cog: 'C.2',
+        stem: 'Aktivitas gerak melangkahkan kaki secara bergantian ke depan di mana salah satu telapak kaki selalu menyentuh tanah disebut gerakan ....',
+        options: ['Berlari', 'Berjalan', 'Meloncat', 'Melayang'],
+        answer: 1,
+        explanation: 'Perbedaan utama berjalan dan berlari adalah saat berjalan selalu ada salah satu kaki yang menapak di tanah (tidak ada fase melayang).'
+      },
+      {
+        id: 'PG_8', type: 'PG', num: 8,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menyatakan tentang tujuan permainan invasi',
+        cog: 'C.1',
+        stem: 'Tujuan utama dalam permainan invasi seperti sepak bola, bola basket, dan bola tangan adalah ....',
+        options: [
+          'Menyeberangkan bola melewati net agar jatuh di petak lawan',
+          'Menyerang wilayah pertahanan lawan untuk mencetak angka/gol dan menjaga daerah sendiri',
+          'Memukul bola sejauh mungkin lalu berlari mengelilingi base',
+          'Menggelindingkan bola agar mengenai sasaran pin yang disusun'
+        ],
+        answer: 1,
+        explanation: 'Permainan invasi (invasion games) bertujuan memasuki/menyerang area lawan untuk mencetak skor sekaligus mempertahankan wilayah sendiri.'
+      },
+      {
+        id: 'PG_9', type: 'PG', num: 9,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menyatakan ciri khas permainan invasi',
+        cog: 'C.1',
+        stem: 'Ciri khas utama yang membedakan permainan invasi dengan permainan net adalah ....',
+        options: [
+          'Menggunakan raket dan kok berbulu',
+          'Kedua tim dipisahkan oleh jaring tinggi di tengah lapangan',
+          'Pemain dari kedua tim berada dalam satu lapangan yang sama dan saling berebut bola',
+          'Dimainkan secara bergantian memukul bola dari ruang pemukul'
+        ],
+        answer: 2,
+        explanation: 'Pada permainan invasi tidak ada net pemisah; kedua regu berinteraksi langsung di area lapangan yang sama untuk merebut bola.'
+      },
+      {
+        id: 'PG_10', type: 'PG', num: 10,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menyatakan macam permainan net',
+        cog: 'C.1',
+        stem: 'Berikut ini yang merupakan kelompok cabang olahraga permainan net adalah ....',
+        options: [
+          'Sepak bola, futsal, dan bola basket',
+          'Bola voli, bulu tangkis, dan tenis meja',
+          'Rounders, bola kasti, dan sofbol',
+          'Panahan, boling, dan lempar kaleng'
+        ],
+        answer: 1,
+        explanation: 'Bola voli, bulu tangkis, tenis lapangan, dan tenis meja adalah permainan net karena menggunakan jaring (net) sebagai pembatas tengah lapangan.'
+      },
+      {
+        id: 'PG_11', type: 'PG', num: 11,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menyatakan contoh permainan target',
+        cog: 'C.2',
+        stem: 'Olahraga boling, panahan, dan golf dimainkan dengan cara mengarahkan benda secara tepat ke sasaran tertentu. Jenis permainan tersebut termasuk kategori permainan ....',
+        options: ['Invasi', 'Target', 'Lapangan', 'Net'],
+        answer: 1,
+        explanation: 'Permainan target menuntut akurasi dan konsentrasi tinggi untuk mengarahkan objek mengenai titik sasaran tertentu.'
+      },
+      {
+        id: 'PG_12', type: 'PG', num: 12,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menyatakan gambar permainan rounders',
+        cog: 'C.2',
+        visual: SVG_ASSETS.lapanganRounders,
+        visualCaption: 'Denah lapangan dan perlengkapan permainan bola kecil',
+        stem: 'Perhatikan gambar denah lapangan segi lima dan perlengkapannya di atas! Permainan bola kecil yang memiliki 5 base (tempat hinggap) tersebut adalah ....',
+        options: ['Bola voli', 'Rounders', 'Sepak takraw', 'Bola basket'],
+        answer: 1,
+        explanation: 'Rounders adalah permainan bola kecil beregu dengan lapangan berbentuk segi lima beraturan dan memiliki 5 buah base (tempat hinggap).'
+      },
+      {
+        id: 'PG_13', type: 'PG', num: 13,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Disajikan gambar peserta didik dapat menyatakan permainan target',
+        cog: 'C.3',
+        visual: SVG_ASSETS.permainanTarget,
+        visualCaption: 'Ilustrasi permainan mengarahkan bola ke susunan kaleng',
+        stem: 'Perhatikan gambar berikut! Aktivitas melempar bola untuk merobohkan susunan kaleng pada gambar tersebut merupakan penerapan permainan ....',
+        options: ['Permainan target', 'Permainan invasi', 'Permainan net', 'Senam ketangkasan'],
+        answer: 0,
+        explanation: 'Susunan kaleng berperan sebagai sasaran (target) yang harus dikenai menggunakan lemparan bola secara akurat.'
+      },
+      {
+        id: 'PG_14', type: 'PG', num: 14,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menyebutkan alat yang digunakan pada permainan target melempar botol',
+        cog: 'C.1',
+        stem: 'Alat utama yang digunakan untuk dilemparkan guna merobohkan susunan botol plastik dalam permainan target melempar botol adalah ....',
+        options: ['Raket bulu tangkis', 'Bola kecil (bola kasti)', 'Tongkat estafet', 'Net dan kok'],
+        answer: 1,
+        explanation: 'Permainan target melempar botol menggunakan bola kecil/bola kasti yang aman dan mudah digenggam anak-anak.'
+      },
+      {
+        id: 'PG_15', type: 'PG', num: 15,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Disajikan gambar peserta didik dapat menentukan gerak manipulatif pada permainan bola',
+        cog: 'C.1',
+        visual: SVG_ASSETS.gerakManipulatifBola,
+        visualCaption: 'Aktivitas memukul dan menangkap bola dalam permainan kasti',
+        stem: 'Perhatikan gambar di atas! Gerakan memukul bola menggunakan tongkat dan menangkap bola dengan tangan termasuk pola gerak dasar ....',
+        options: ['Lokomotor', 'Nonlokomotor', 'Manipulatif', 'Keseimbangan'],
+        answer: 2,
+        explanation: 'Gerak manipulatif adalah keterampilan gerak yang melibatkan penguasaan atau pengendalian suatu objek/alat di luar tubuh (seperti melempar, menangkap, memukul, dan menendang bola).'
+      },
+      {
+        id: 'PG_16', type: 'PG', num: 16,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menentukan gerak lokomotor',
+        cog: 'C.1',
+        stem: 'Di bawah ini yang merupakan contoh gerak dasar lokomotor dalam permainan bola kecil (kasti/rounders) adalah ....',
+        options: [
+          'Mengayunkan tongkat pemukul di tempat',
+          'Menangkap bola yang datang ke arah dada',
+          'Berlari cepat menuju tiang hinggap (base) setelah memukul bola',
+          'Membungkukkan badan saat bersiap menangkap bola'
+        ],
+        answer: 2,
+        explanation: 'Berlari menuju tiang hinggap/base menyebabkan perpindahan posisi tubuh dari satu tempat ke tempat lain sehingga termasuk gerak lokomotor.'
+      },
+      {
+        id: 'PG_17', type: 'PG', num: 17,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menentukan variasi melempar dalam permainan bola kasti termasuk gerak manipulatif',
+        cog: 'C.3',
+        stem: 'Saat bermain bola kasti bersama teman-temannya, Rina melakukan variasi lemparan melambung dan lemparan mendatar. Gerakan mengayunkan lengan untuk melemparkan bola tersebut termasuk gerak ....',
+        options: ['Manipulatif', 'Lokomotor', 'Nonlokomotor', 'Statis'],
+        answer: 0,
+        explanation: 'Melempar bola adalah aktivitas menggerakkan objek (bola) menggunakan anggota tubuh sehingga tergolong gerak dasar manipulatif.'
+      },
+      {
+        id: 'PG_18', type: 'PG', num: 18,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menentukan bagian bola yang ditendang agar dapat menyusur tanah yaitu bagian tengah bola',
+        cog: 'C.1',
+        stem: 'Dalam permainan sepak bola, agar arah bola hasil tendangan dapat bergulir lurus dan menyusur tanah (tidak melambung tinggi), bagian bola yang harus ditendang adalah ....',
+        options: ['Bagian bawah bola', 'Bagian tengah bola', 'Bagian samping paling ujung', 'Bagian atas puncak bola'],
+        answer: 1,
+        explanation: 'Menendang tepat pada bagian tengah bola menghasilkan dorongan horizontal sehingga bola bergulir lurus menyusur permukaan tanah.'
+      },
+      {
+        id: 'PG_19', type: 'PG', num: 19,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menentukan nama gerakan pada gambar lempar bola',
+        cog: 'C.1',
+        visual: SVG_ASSETS.lemparMendatar,
+        visualCaption: 'Arah lemparan bola lurus sejajar tinggi dada',
+        stem: 'Perhatikan gambar gerakan melempar bola di atas! Jenis lemparan yang arah lintasan bolanya lurus sejajar dengan dada disebut lemparan ....',
+        options: ['Melambung tinggi', 'Mendatar', 'Menyusur tanah', 'Memantul ke bawah'],
+        answer: 1,
+        explanation: 'Lemparan mendatar dilakukan dengan mengayunkan lengan dari belakang ke depan sejajar bahu/dada sehingga bola meluncur lurus mendatar.'
+      },
+      {
+        id: 'PG_20', type: 'PG', num: 20,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menentukan gerak kooperatif',
+        cog: 'C.3',
+        stem: 'Pada permainan estafet memindahkan bola secara berkelompok agar bola tidak terjatuh sampai garis finis, nilai dan gerak yang paling dibutuhkan antaranggota tim adalah ....',
+        options: ['Individu / egois', 'Kooperatif / kerja sama', 'Kompetitif / saling menjatuhkan', 'Pasif / diam di tempat'],
+        answer: 1,
+        explanation: 'Permainan kooperatif mengutamakan kekompakan, komunikasi, dan kerja sama antaranggota kelompok untuk mencapai tujuan bersama.'
+      },
+      {
+        id: 'PG_21', type: 'PG', num: 21,
+        materi: 'Aktivitas Senam',
+        indikator: 'Disajikan gambar peserta didik dapat menyatakan jenis lompat',
+        cog: 'C.1',
+        visual: SVG_ASSETS.lompatKangkang,
+        visualCaption: 'Gerakan melompati peti lompat pada senam lantai',
+        stem: 'Perhatikan gambar gerakan senam ketangkasan di atas! Jenis lompatan melewati peti lompat dengan posisi kedua kaki terbuka lebar ke samping disebut ....',
+        options: ['Lompat jongkok', 'Lompat kangkang', 'Lompat harimau', 'Lompat tinggi'],
+        answer: 1,
+        explanation: 'Lompat kangkang (straddle vault) adalah gerakan melompati peti lompat dengan bertumpu pada kedua tangan dan membuka kedua kaki lebar ke samping.'
+      },
+      {
+        id: 'PG_22', type: 'PG', num: 22,
+        materi: 'Aktivitas Senam',
+        indikator: 'Menyebutkan alat yang digunakan pada lompat kangkang',
+        cog: 'C.1',
+        stem: 'Alat bantu utama yang digunakan sebagai rintangan untuk dilompati saat berlatih lompat kangkang dalam senam lantai adalah ....',
+        options: ['Peti lompat / kuda-kuda lompat', 'Simpai / hula hoop', 'Palang bertingkat', 'Gada dan pita'],
+        answer: 0,
+        explanation: 'Peti lompat (atau kuda-kuda lompat) berfungsi sebagai tumpuan tangan sekaligus rintangan yang dilompati dalam latihan lompat kangkang.'
+      },
+      {
+        id: 'PG_23', type: 'PG', num: 23,
+        materi: 'Aktivitas Senam',
+        indikator: 'Disajikan tabel peserta didik dapat menyatakan macam-macam gerak dasar senam',
+        cog: 'C.1',
+        visual: SVG_ASSETS.tabelSenam,
+        visualCaption: 'Tabel Pola Gerak Dominan',
+        stem: 'Perhatikan tabel di atas! Gerakan bertumpu, bergantung, keseimbangan, dan putaran merupakan macam-macam pola gerak dominan pada aktivitas ....',
+        options: ['Permainan bola besar', 'Senam lantai', 'Bela diri pencak silat', 'Atletik lari jarak jauh'],
+        answer: 1,
+        explanation: 'Bertumpu, bergantung, keseimbangan, berpindah/lokomotor, tolakan, putaran, ayunan, melayang, dan mendarat adalah pola gerak dominan dalam senam lantai.'
+      },
+      {
+        id: 'PG_24', type: 'PG', num: 24,
+        materi: 'Aktivitas Senam',
+        indikator: 'Menjelaskan induk organisasi senam Indonesia',
+        cog: 'C.2',
+        stem: 'Induk organisasi resmi yang menaungi dan membina cabang olahraga senam di Indonesia adalah ....',
+        options: ['PSSI (Persatuan Sepak Bola Seluruh Indonesia)', 'PERSANI (Persatuan Senam Indonesia)', 'PBSI (Persatuan Bulu Tangkis Seluruh Indonesia)', 'IPSI (Ikatan Pencak Silat Indonesia)'],
+        answer: 1,
+        explanation: 'PERSANI (Persatuan Senam Indonesia) adalah induk organisasi olahraga senam nasional di Indonesia yang didirikan pada 14 Juli 1963.'
+      },
+      {
+        id: 'PG_25', type: 'PG', num: 25,
+        materi: 'Aktivitas Senam',
+        indikator: 'Menjelaskan pengertian sikap kayang',
+        cog: 'C.2',
+        stem: 'Sikap dalam senam lantai dengan posisi badan membusur menghadap ke atas serta bertumpu pada kedua telapak tangan dan kedua telapak kaki disebut sikap ....',
+        options: ['Sikap lilin', 'Sikap kayang', 'Sikap kapal terbang', 'Guling belakang'],
+        answer: 1,
+        explanation: 'Sikap kayang membentuk posisi tubuh melengkung seperti busur dengan tumpuan kedua tangan dan kaki untuk melatih kelenturan otot punggung dan pinggang.'
+      },
+      {
+        id: 'PG_26', type: 'PG', num: 26,
+        materi: 'Aktivitas Senam',
+        indikator: 'Menentukan alat yang digunakan guling ke depan',
+        cog: 'C.3',
+        stem: 'Untuk menjaga keamanan serta mencegah terjadinya cedera pada bagian kepala, tengkuk, dan punggung saat mempraktikkan guling ke depan, alas yang wajib digunakan adalah ....',
+        options: ['Lantai keramik licin', 'Matras senam', 'Papan kayu keras', 'Kertas koran'],
+        answer: 1,
+        explanation: 'Matras senam yang empuk dan tidak licin wajib digunakan sebagai alas pengaman dalam setiap latihan senam lantai.'
+      },
+      {
+        id: 'PG_27', type: 'PG', num: 27,
+        materi: 'Aktivitas Senam',
+        indikator: 'Menentukan sikap lilin',
+        cog: 'C.1',
+        stem: 'Gerakan senam lantai yang diawali dengan tidur terlentang lalu mengangkat kedua kaki rapat lurus ke atas sambil pinggang ditopang kedua tangan disebut ....',
+        options: ['Sikap lilin', 'Handstand', 'Headstand', 'Meroda'],
+        answer: 0,
+        explanation: 'Sikap lilin menyerupai batang lilin yang berdiri tegak lurus ke atas dengan tumpuan bahu/punggung atas dan ditopang kedua tangan pada pinggang.'
+      },
+      {
+        id: 'PG_28', type: 'PG', num: 28,
+        materi: 'Pencak Silat & Gerak Berirama',
+        indikator: 'Menyatakan macam sikap kuda-kuda',
+        cog: 'C.1',
+        stem: 'Sikap dasar dalam seni bela diri pencak silat yang berfungsi memperkukuh posisi berdiri agar tidak mudah dijatuhkan lawan disebut sikap ....',
+        options: ['Sikap kayang', 'Sikap kuda-kuda', 'Sikap melayang', 'Sikap istirahat'],
+        answer: 1,
+        explanation: 'Macam-macam sikap kuda-kuda dalam pencak silat antara lain kuda-kuda depan, kuda-kuda belakang, kuda-kuda tengah, kuda-kuda samping, dan kuda-kuda silang.'
+      },
+      {
+        id: 'PG_29', type: 'PG', num: 29,
+        materi: 'Pencak Silat & Gerak Berirama',
+        indikator: 'Menyatakan macam tangkisan',
+        cog: 'C.1',
+        stem: 'Usaha pembelaan diri dalam pencak silat dengan cara mengadakan kontak langsung untuk menahan atau membelokkan serangan lawan disebut ....',
+        options: ['Pukulan', 'Tendangan', 'Tangkisan', 'Elakan'],
+        answer: 2,
+        explanation: 'Tangkisan adalah gerakan membela diri dengan kontak langsung terhadap serangan lawan (seperti tangkisan dalam, luar, atas, dan bawah).'
+      },
+      {
+        id: 'PG_30', type: 'PG', num: 30,
+        materi: 'Pencak Silat & Gerak Berirama',
+        indikator: 'Menyatakan nama lain pola langkah huruf U yaitu pola langkah ladam',
+        cog: 'C.1',
+        stem: 'Dalam pencak silat, pola langkah yang arah lintasannya membentuk huruf U memiliki nama lain yaitu pola langkah ....',
+        options: ['Segitiga', 'Ladam', 'Zig-zag', 'Huruf S'],
+        answer: 1,
+        explanation: 'Pola langkah ladam (tapal kuda) memiliki lintasan perpindahan kaki yang membentuk huruf U.'
+      },
+      {
+        id: 'PG_31', type: 'PG', num: 31,
+        materi: 'Pencak Silat & Gerak Berirama',
+        indikator: 'Menjelaskan hal yang dilakukan setelah senam',
+        cog: 'C.2',
+        stem: 'Setelah selesai melakukan rangkaian gerakan inti senam irama, kegiatan penutup yang harus dilakukan agar suhu tubuh dan denyut jantung kembali normal secara bertahap adalah ....',
+        options: ['Pendinginan (cooling down)', 'Lari sprint sekuat tenaga', 'Langsung minum air es yang banyak', 'Lompat jauh berulang kali'],
+        answer: 0,
+        explanation: 'Gerakan pendinginan (cooling down) berfungsi melemaskan kembali otot-otot setelah beraktivitas dan menormalkan denyut nadi serta pernapasan.'
+      },
+      {
+        id: 'PG_32', type: 'PG', num: 32,
+        materi: 'Pencak Silat & Gerak Berirama',
+        indikator: 'Disajikan gambar peserta didik dapat menjelaskan gerakan ayunan',
+        cog: 'C.2',
+        visual: SVG_ASSETS.ayunanLenganIrama,
+        visualCaption: 'Gerakan ayunan lengan pada aktivitas gerak berirama',
+        stem: 'Perhatikan gambar gerak berirama di atas! Gerakan yang sedang diperagakan oleh anak pada gambar adalah ....',
+        options: [
+          'Mengayunkan lengan ke depan dan ke belakang',
+          'Memutar kedua pergelangan kaki',
+          'Menekuk kedua lutut hingga jongkok penuh',
+          'Melompat berputar 360 derajat'
+        ],
+        answer: 0,
+        explanation: 'Gambar memperlihatkan gerakan dasar ayunan lengan ke depan dan ke belakang secara berirama.'
+      },
+      {
+        id: 'PG_33', type: 'PG', num: 33,
+        materi: 'Pencak Silat & Gerak Berirama',
+        indikator: 'Disajikan soal cerita peserta didik dapat menentukan gerakan ayunan tunggal',
+        cog: 'C.3',
+        stem: 'Saat mengikuti pelajaran senam irama di halaman madrasah, Ahmad mengayunkan lengan kanannya ke samping lalu kembali ke sikap semula, kemudian bergantian mengayunkan lengan kirinya. Gerakan yang dilakukan Ahmad disebut ....',
+        options: ['Ayunan satu lengan (ayunan tunggal)', 'Ayunan dua lengan bersamaan', 'Langkah silang ke belakang', 'Putaran kepala'],
+        answer: 0,
+        explanation: 'Mengayunkan satu lengan secara bergantian disebut gerakan ayunan satu lengan atau ayunan tunggal.'
+      },
+      {
+        id: 'PG_34', type: 'PG', num: 34,
+        materi: 'Pencak Silat & Gerak Berirama',
+        indikator: 'Menyatakan gerakan ayunan ganda',
+        cog: 'C.2',
+        stem: 'Gerakan mengayunkan kedua lengan secara bersamaan ke samping kanan dan kiri mengikuti irama musik atau hitungan disebut ....',
+        options: ['Ayunan tunggal', 'Ayunan dua lengan (ayunan ganda)', 'Langkah rapat', 'Sikap sempurna'],
+        answer: 1,
+        explanation: 'Ayunan ganda adalah gerakan mengayunkan kedua lengan secara serempak dan bersamaan mengikuti irama.'
+      },
+      {
+        id: 'PG_35', type: 'PG', num: 35,
+        materi: 'Pencak Silat & Gerak Berirama',
+        indikator: 'Menentukan gerak di atas bangku sesuai gambar',
+        cog: 'C.2',
+        visual: SVG_ASSETS.gerakDiAtasBangku,
+        visualCaption: 'Aktivitas berjalan lurus di atas bangku senam',
+        stem: 'Perhatikan gambar latihan senam di atas! Gerakan berjalan lurus di atas bangku senam sambil merentangkan kedua tangan ke samping bertujuan utama untuk melatih ....',
+        options: ['Keseimbangan tubuh', 'Kecepatan pukulan', 'Kekuatan otot leher', 'Daya tahan paru-paru'],
+        answer: 0,
+        explanation: 'Berjalan di atas permukaan sempit (bangku senam/balok titian) dengan tangan terentang melatih keseimbangan dinamis tubuh.'
+      },
+
+      // ==================== BAGIAN II: ISIAN SINGKAT (10 SOAL) ====================
+      {
+        id: 'ISIAN_1', type: 'ISIAN', num: 1,
+        materi: 'Pola Gerak Dasar Lokomotor',
+        indikator: 'Menjelaskan tentang berlari',
+        cog: 'C.1',
+        stem: 'Gerakan melangkahkan kaki dengan cepat di mana ada saat kedua kaki tidak menyentuh tanah (melayang di udara) disebut ....',
+        keywords: ['berlari', 'lari'],
+        displayAnswer: 'Berlari / Lari',
+        explanation: 'Berlari memiliki fase melayang di udara saat kedua kaki sesaat tidak menapak tanah.'
+      },
+      {
+        id: 'ISIAN_2', type: 'ISIAN', num: 2,
+        materi: 'Pola Gerak Dasar Lokomotor',
+        indikator: 'Menentukan loncat katak',
+        cog: 'C.3',
+        stem: 'Gerakan meloncat ke depan menggunakan tolakan dua kaki secara bersamaan dengan posisi tubuh jongkok menirukan hewan amfibi disebut ....',
+        keywords: ['loncat katak', 'lompat katak', 'katak'],
+        displayAnswer: 'Loncat katak',
+        explanation: 'Loncat katak diawali posisi jongkok dan menolakkan kedua kaki bersamaan ke depan untuk melatih kekuatan otot tungkai.'
+      },
+      {
+        id: 'ISIAN_3', type: 'ISIAN', num: 3,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menyatakan permainan net',
+        cog: 'C.1',
+        stem: 'Permainan olahraga yang memisahkan kedua tim menggunakan jaring pembatas di tengah lapangan disebut permainan ....',
+        keywords: ['net'],
+        displayAnswer: 'Net (Permainan Net)',
+        explanation: 'Permainan net menggunakan jaring (net) di tengah lapangan, contohnya bola voli, bulu tangkis, dan tenis meja.'
+      },
+      {
+        id: 'ISIAN_4', type: 'ISIAN', num: 4,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menyatakan permainan target',
+        cog: 'C.1',
+        stem: 'Permainan yang dimainkan dengan cara melemparkan atau mengarahkan bola tepat mengenai sasaran tertentu disebut permainan ....',
+        keywords: ['target'],
+        displayAnswer: 'Target (Permainan Target)',
+        explanation: 'Permainan target mengutamakan ketepatan membidik sasaran.'
+      },
+      {
+        id: 'ISIAN_5', type: 'ISIAN', num: 5,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Disajikan gambar peserta didik dapat menentukan tujuan permainan target',
+        cog: 'C.2',
+        visual: SVG_ASSETS.permainanTarget,
+        visualCaption: 'Gambar permainan target melempar bola ke susunan kaleng',
+        stem: 'Perhatikan gambar permainan di atas! Tujuan utama dari permainan tersebut adalah melemparkan bola untuk mengenai atau merobohkan ....',
+        keywords: ['sasaran', 'target', 'kaleng', 'botol', 'pin'],
+        displayAnswer: 'Sasaran / Target / Kaleng',
+        explanation: 'Tujuan permainan target adalah mengenai dan merobohkan sasaran (kaleng/pin) menggunakan lemparan bola.'
+      },
+      {
+        id: 'ISIAN_6', type: 'ISIAN', num: 6,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menentukan alat yang digunakan permainan bola kasti',
+        cog: 'C.2',
+        stem: 'Dua alat utama yang digunakan dalam permainan bola kasti adalah bola kasti dan ....',
+        keywords: ['pemukul', 'tongkat', 'kayu pemukul', 'tongkat pemukul', 'stick'],
+        displayAnswer: 'Tongkat pemukul (kayu pemukul)',
+        explanation: 'Peralatan utama permainan bola kasti terdiri dari bola kecil (bola kasti) dan tongkat pemukul dari kayu.'
+      },
+      {
+        id: 'ISIAN_7', type: 'ISIAN', num: 7,
+        materi: 'Aktivitas Senam',
+        indikator: 'Disajikan gambar peserta didik dapat menjelaskan sikap kapal terbang',
+        cog: 'C.1',
+        visual: SVG_ASSETS.sikapKapalTerbang,
+        visualCaption: 'Gerakan keseimbangan bertumpu satu kaki',
+        stem: 'Perhatikan gambar gerakan keseimbangan di atas! Gerakan bertumpu pada satu kaki dengan badan membungkuk lurus dan kedua tangan terentang ke samping disebut sikap ....',
+        keywords: ['kapal terbang', 'pesawat terbang'],
+        displayAnswer: 'Kapal terbang',
+        explanation: 'Sikap kapal terbang melatih keseimbangan statis dengan bertumpu pada satu kaki terkuat.'
+      },
+      {
+        id: 'ISIAN_8', type: 'ISIAN', num: 8,
+        materi: 'Aktivitas Senam',
+        indikator: 'Menjelaskan istilah kelenturan (Fleksibilitas)',
+        cog: 'C.1',
+        stem: 'Kemampuan persendian dan otot tubuh untuk bergerak secara luas, luwes, dan tidak kaku disebut kelenturan atau ....',
+        keywords: ['fleksibilitas', 'flexibility'],
+        displayAnswer: 'Fleksibilitas',
+        explanation: 'Kelenturan (fleksibilitas) adalah keleluasaan gerak pada persendian dan otot tubuh.'
+      },
+      {
+        id: 'ISIAN_9', type: 'ISIAN', num: 9,
+        materi: 'Aktivitas Senam',
+        indikator: 'Menjelaskan tujuan melakukan gerakan sikap lilin',
+        cog: 'C.2',
+        stem: 'Melakukan gerakan sikap lilin dalam senam lantai bertujuan untuk melatih kekuatan otot perut serta melatih ....',
+        keywords: ['keseimbangan', 'seimbang'],
+        displayAnswer: 'Keseimbangan',
+        explanation: 'Sikap lilin melatih keseimbangan tubuh saat kaki diangkat lurus ke atas serta menguatkan otot perut.'
+      },
+      {
+        id: 'ISIAN_10', type: 'ISIAN', num: 10,
+        materi: 'Aktivitas Senam',
+        indikator: 'Menjelaskan tentang handstand',
+        cog: 'C.2',
+        stem: 'Gerakan berdiri terbalik dengan posisi kepala di bawah dan kedua kaki lurus rapat ke atas yang bertumpu pada kedua telapak tangan disebut ....',
+        keywords: ['handstand', 'hand stand', 'berdiri dengan tangan', 'berdiri menggunakan tangan'],
+        displayAnswer: 'Handstand (berdiri dengan tangan)',
+        explanation: 'Handstand adalah sikap berdiri tegak terbalik bertumpu penuh pada kedua telapak tangan.'
+      },
+
+      // ==================== BAGIAN III: URAIAN (5 SOAL) ====================
+      {
+        id: 'URAIAN_1', type: 'URAIAN', num: 1,
+        materi: 'Pola Gerak Dasar & Aktivitas Air',
+        indikator: 'Disajikan gambar peserta didik dapat menyebutkan nama perlengkapan renang: baju renang, pelampung, papan renang, kacamata renang',
+        cog: 'C.3',
+        visual: SVG_ASSETS.perlengkapanRenang,
+        visualCaption: 'Empat perlengkapan aktivitas air / renang (A, B, C, dan D)',
+        stem: 'Perhatikan gambar empat perlengkapan aktivitas air di atas! Sebutkan nama masing-masing perlengkapan renang pada huruf A, B, C, dan D beserta kegunaannya secara singkat!',
+        keywords: ['baju', 'pelampung', 'papan', 'kacamata'],
+        displayAnswer: 'A. Baju renang: melindungi tubuh serta memudahkan bergerak di air.\nB. Pelampung: membantu tubuh tetap mengapung di permukaan air bagi pemula.\nC. Papan renang: alat bantu berlatih gerakan meluncur dan tendangan kaki.\nD. Kacamata renang: melindungi mata dari iritasi air kolam serta memperjelas penglihatan di dalam air.',
+        explanation: 'Keempat perlengkapan tersebut menjaga keselamatan, kenyamanan, dan kelancaran latihan dasar berenang.'
+      },
+      {
+        id: 'URAIAN_2', type: 'URAIAN', num: 2,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menentukan contoh permainan net seperti badminton, sepak takraw, voli',
+        cog: 'C.3',
+        stem: 'Sebutkan 3 (tiga) contoh cabang olahraga permainan net yang kamu ketahui beserta alat utama yang digunakan untuk memainkannya!',
+        keywords: ['voli', 'bulu tangkis', 'badminton', 'takraw', 'tenis'],
+        displayAnswer: '1. Bulu tangkis (badminton): menggunakan raket, kok (shuttlecock), dan net.\n2. Bola voli: menggunakan bola voli dan net.\n3. Sepak takraw: menggunakan bola takraw (rotan/sintetis) dan net.\n(Alternatif lain: Tenis meja menggunakan bet, bola pingpong, dan net).',
+        explanation: 'Semua permainan di atas menggunakan jaring (net) sebagai pemisah area kedua regu/pemain.'
+      },
+      {
+        id: 'URAIAN_3', type: 'URAIAN', num: 3,
+        materi: 'Permainan Invasi, Net, Lapangan & Target',
+        indikator: 'Menggambar lapangan rounders secara sederhana',
+        cog: 'C.2',
+        hasSketchPad: true,
+        stem: 'Jelaskan bentuk lapangan permainan rounders dan sebutkan bagian-bagian penting di dalamnya! Kamu juga dapat menggambar sketsa lapangan rounders secara sederhana pada papan gambar di bawah ini.',
+        keywords: ['segi lima', 'lima', 'base', 'pemukul', 'pelambung'],
+        displayAnswer: 'Lapangan rounders berbentuk segi lima beraturan. Bagian-bagian penting di dalamnya meliputi:\n1. Lima tempat hinggap (Base I, Base II, Base III, Base IV, dan Base V / Home Base).\n2. Ruang pemukul (batter box).\n3. Tempat pelambung bola (pitcher / bowler).\n4. Ruang bebas / ruang tunggu regu pemukul.',
+        explanation: 'Ciri utama lapangan rounders adalah bentuk segi lima dengan 5 base yang harus dilalui pelari secara berurutan.'
+      },
+      {
+        id: 'URAIAN_4', type: 'URAIAN', num: 4,
+        materi: 'Aktivitas Senam',
+        indikator: 'Menjelaskan manfaat pemanasan sebelum senam',
+        cog: 'C.2',
+        stem: 'Jelaskan 3 (tiga) manfaat melakukan gerakan pemanasan (warming up) sebelum memulai aktivitas senam atau olahraga!',
+        keywords: ['cedera', 'suhu', 'otot', 'peredaran darah', 'lentur'],
+        displayAnswer: '1. Mengurangi risiko cedera pada otot dan persendian.\n2. Meningkatkan suhu tubuh dan melancarkan peredaran darah ke otot.\n3. Menyiapkan otot dan sendi agar lebih lentur serta siap melakukan gerakan inti.',
+        explanation: 'Pemanasan sangat penting dilakukan sebelum senam lantai maupun olahraga lainnya agar tubuh siap secara fisik.'
+      },
+      {
+        id: 'URAIAN_5', type: 'URAIAN', num: 5,
+        materi: 'Pencak Silat & Gerak Berirama',
+        indikator: 'Menyebutkan macam-macam tangkisan dalam pencak silat',
+        cog: 'C.1',
+        stem: 'Sebutkan 4 (empat) macam gerakan tangkisan dasar dalam seni bela diri pencak silat!',
+        keywords: ['dalam', 'luar', 'atas', 'bawah'],
+        displayAnswer: '1. Tangkisan dalam (menangkis serangan dari luar ke arah dalam).\n2. Tangkisan luar (menangkis serangan dari dalam ke arah luar).\n3. Tangkisan atas (melindungi kepala dari serangan atas).\n4. Tangkisan bawah (melindungi bagian bawah tubuh dari serangan rendah).',
+        explanation: 'Keempat tangkisan tersebut merupakan teknik pembelaan diri dasar menggunakan lengan dalam pencak silat.'
+      }
+    ];
+
+    /* --------------------------------------------------------------------------
+       3. STATE MANAGEMENT
+       -------------------------------------------------------------------------- */
+    let currentIndex = 0;
+    let studentInfo = { nama: '', absen: '', kelas: '', madrasah: '' };
+    let answers = {};      // { PG_1: 1, ISIAN_1: 'berlari', URAIAN_1: '...' }
+    let raguFlags = {};    // { PG_1: true }
+    let uraianScores = {}; // { URAIAN_1: 3 }
+    let sketchDataURL = ''; // Base64 image from canvas Uraian 3
+    let timerSeconds = 90 * 60; // 90 menit sesuai kisi-kisi
+    let timerInterval = null;
+    let isTimerPaused = false;
+    let previousView = 'viewWelcome';
+
+    /* --------------------------------------------------------------------------
+       4. INITIALIZATION & NAVIGATION
+       -------------------------------------------------------------------------- */
+    window.onload = function () {
+      buildNavGrids();
+      buildTeacherKisiTable();
+    };
+
+    function showView(viewName) {
+      const views = ['viewWelcome', 'viewExam', 'viewResult', 'viewTeacher'];
+      views.forEach(v => document.getElementById(v).classList.add('hidden'));
+
+      if (viewName === 'welcome') {
+        document.getElementById('viewWelcome').classList.remove('hidden');
+        previousView = 'viewWelcome';
+      } else if (viewName === 'exam') {
+        document.getElementById('viewExam').classList.remove('hidden');
+        previousView = 'viewExam';
+      } else if (viewName === 'result') {
+        document.getElementById('viewResult').classList.remove('hidden');
+        previousView = 'viewResult';
+      } else if (viewName === 'teacher') {
+        document.getElementById('viewTeacher').classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnFromTeacher() {
+      if (previousView === 'viewExam') showView('exam');
+      else if (previousView === 'viewResult') showView('result');
+      else showView('welcome');
+    }
+
+    function toggleManualClass() {
+      const val = document.getElementById('selectKelas').value;
+      const manualGroup = document.getElementById('manualClassGroup');
+      const manualInput = document.getElementById('inputKelasManual');
+      if (val === 'MANUAL') {
+        manualGroup.classList.remove('hidden');
+        manualInput.required = true;
+      } else {
+        manualGroup.classList.add('hidden');
+        manualInput.required = false;
+      }
+    }
+
+    function startExam(e) {
+      e.preventDefault();
+      const nama = document.getElementById('inputNama').value.trim();
+      const absen = document.getElementById('inputAbsen').value.trim();
+      const selKelas = document.getElementById('selectKelas').value;
+      const kelas = selKelas === 'MANUAL'
+        ? document.getElementById('inputKelasManual').value.trim()
+        : selKelas;
+      const madrasah = document.getElementById('inputMadrasah').value.trim() || 'MI Ma\'arif NU';
+
+      if (!nama || !absen || !kelas) return;
+
+      studentInfo = { nama, absen, kelas, madrasah };
+      document.getElementById('headerStudentName').textContent = nama;
+      document.getElementById('headerStudentClass').textContent = `${kelas} • Absen ${absen}`;
+      document.getElementById('studentBadge').classList.remove('hidden');
+      document.getElementById('timerBox').classList.remove('hidden');
+      document.getElementById('btnToggleTimer').classList.remove('hidden');
+
+      startTimer();
+      currentIndex = 0;
+      renderQuestion(0);
+      showView('exam');
+    }
+
+    /* --------------------------------------------------------------------------
+       5. TIMER LOGIC (90 MENIT)
+       -------------------------------------------------------------------------- */
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (!isTimerPaused) {
+          timerSeconds--;
+          updateTimerUI();
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            finishExam(true);
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const str = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      document.getElementById('timerDisplay').textContent = str;
+      const box = document.getElementById('timerBox');
+      if (timerSeconds <= 300) box.classList.add('warning');
+      else box.classList.remove('warning');
+    }
+
+    function toggleTimerPause() {
+      isTimerPaused = !isTimerPaused;
+      document.getElementById('btnToggleTimer').textContent = isTimerPaused ? 'Lanjut' : 'Jeda';
+    }
+
+    /* --------------------------------------------------------------------------
+       6. RENDER QUESTION & NAVIGATION GRIDS
+       -------------------------------------------------------------------------- */
+    function buildNavGrids() {
+      const gridPG = document.getElementById('navGridPG');
+      const gridISIAN = document.getElementById('navGridISIAN');
+      const gridURAIAN = document.getElementById('navGridURAIAN');
+
+      gridPG.innerHTML = '';
+      gridISIAN.innerHTML = '';
+      gridURAIAN.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-num';
+        btn.id = `navBtn_${idx}`;
+        btn.textContent = q.num;
+        btn.onclick = () => renderQuestion(idx);
+
+        if (q.type === 'PG') gridPG.appendChild(btn);
+        else if (q.type === 'ISIAN') gridISIAN.appendChild(btn);
+        else gridURAIAN.appendChild(btn);
+      });
+    }
+
+    function jumpToSection(type) {
+      const idx = QUESTIONS.findIndex(q => q.type === type);
+      if (idx !== -1) renderQuestion(idx);
+    }
+
+    function renderQuestion(idx) {
+      currentIndex = idx;
+      const q = QUESTIONS[idx];
+
+      // Update Section Tabs
+      document.getElementById('tabPG').classList.toggle('active', q.type === 'PG');
+      document.getElementById('tabISIAN').classList.toggle('active', q.type === 'ISIAN');
+      document.getElementById('tabURAIAN').classList.toggle('active', q.type === 'URAIAN');
+
+      // Header Badges
+      const sectionLabel = q.type === 'PG'
+        ? 'Bagian I (Pilihan Ganda)'
+        : q.type === 'ISIAN'
+          ? 'Bagian II (Isian Singkat)'
+          : 'Bagian III (Uraian)';
+
+      document.getElementById('qBadgeTitle').textContent = `${sectionLabel} • Soal No. ${q.num}`;
+      document.getElementById('qMetaMateri').textContent = q.materi;
+      document.getElementById('qMetaCog').textContent = `Level ${q.cog}`;
+
+      // Visual Container (SVG / Table)
+      const visBox = document.getElementById('qVisualContainer');
+      if (q.visual) {
+        visBox.innerHTML = q.visual + (q.visualCaption ? `<div class="q-visual-caption">${q.visualCaption}</div>` : '');
+        visBox.classList.remove('hidden');
+      } else {
+        visBox.innerHTML = '';
+        visBox.classList.add('hidden');
+      }
+
+      // Question Stem
+      document.getElementById('qStemText').textContent = q.stem;
+
+      // Answer Area
+      const area = document.getElementById('qAnswerArea');
+      area.innerHTML = '';
+
+      if (q.type === 'PG') {
+        const list = document.createElement('div');
+        list.className = 'options-list';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((optText, optIdx) => {
+          const item = document.createElement('div');
+          item.className = 'option-item' + (answers[q.id] === optIdx ? ' selected' : '');
+          item.onclick = () => {
+            answers[q.id] = optIdx;
+            renderQuestion(currentIndex);
+          };
+          item.innerHTML = `
+            <div class="option-letter">${letters[optIdx]}</div>
+            <div class="option-text">${optText}</div>
+          `;
+          list.appendChild(item);
+        });
+        area.appendChild(list);
+      } else if (q.type === 'ISIAN') {
+        const savedVal = answers[q.id] || '';
+        area.innerHTML = `
+          <div class="isian-box">
+            <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--primary-dark); margin-bottom:8px;">
+              ✍️ Ketik jawaban singkatmu pada kolom di bawah ini:
+            </label>
+            <input type="text" class="isian-input" id="isianInputField"
+              value="${escapeHTML(savedVal)}"
+              placeholder="Tulis jawaban singkat dengan ejaan yang benar..."
+              oninput="handleTextAnswer('${q.id}', this.value)" />
+          </div>
+        `;
+      } else if (q.type === 'URAIAN') {
+        const savedVal = answers[q.id] || '';
+        let html = `
+          <div class="isian-box">
+            <label style="display:block; font-size:0.85rem; font-weight:700; color:var(--primary-dark); margin-bottom:8px;">
+              📝 Tuliskan jawaban uraianmu secara lengkap dan jelas:
+            </label>
+            <textarea class="uraian-textarea" id="uraianInputField"
+              placeholder="Ketik jawaban uraianmu di sini..."
+              oninput="handleTextAnswer('${q.id}', this.value)">${escapeHTML(savedVal)}</textarea>
+        `;
+
+        if (q.hasSketchPad) {
+          html += `
+            <div class="sketch-pad-wrap">
+              <div class="sketch-toolbar">
+                <strong style="font-size:0.86rem; color:var(--primary-dark);">🎨 Papan Sketsa Lapangan Rounders (Segi Lima + 5 Base)</strong>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="drawRoundersTemplate()">✨ Bantu Garis Segi Lima</button>
+                  <button type="button" class="btn btn-danger btn-sm" onclick="clearSketchPad()">🗑️ Hapus Gambar</button>
+                </div>
+              </div>
+              <canvas id="roundersCanvas" width="520" height="280"></canvas>
+              <p style="font-size:0.78rem; color:var(--text-muted); text-align:center; margin-top:6px;">
+                Gunakan jari atau mouse untuk menggambar bentuk lapangan rounders segi lima beserta titik base-nya.
+              </p>
+            </div>
+          `;
+        }
+        html += `</div>`;
+        area.innerHTML = html;
+
+        if (q.hasSketchPad) {
+          initSketchPad();
+        }
+      }
+
+      // Ragu-ragu checkbox
+      document.getElementById('chkRagu').checked = !!raguFlags[q.id];
+
+      // Prev / Next / Finish buttons
+      document.getElementById('btnPrev').disabled = (idx === 0);
+      if (idx === QUESTIONS.length - 1) {
+        document.getElementById('btnNext').classList.add('hidden');
+        document.getElementById('btnFinishExam').classList.remove('hidden');
+      } else {
+        document.getElementById('btnNext').classList.remove('hidden');
+        document.getElementById('btnFinishExam').classList.add('hidden');
+      }
+
+      updateNavIndicators();
+    }
+
+    function handleTextAnswer(qId, val) {
+      if (val.trim() === '') delete answers[qId];
+      else answers[qId] = val;
+      updateNavIndicators();
+    }
+
+    function toggleRagu() {
+      const q = QUESTIONS[currentIndex];
+      raguFlags[q.id] = document.getElementById('chkRagu').checked;
+      updateNavIndicators();
+    }
+
+    function navigateQuestion(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < QUESTIONS.length) {
+        renderQuestion(next);
+      }
+    }
+
+    function updateNavIndicators() {
+      let pgDone = 0, isianDone = 0, uraianDone = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const btn = document.getElementById(`navBtn_${idx}`);
+        if (!btn) return;
+        const isAnswered = answers[q.id] !== undefined && String(answers[q.id]).trim() !== '';
+        const isRagu = !!raguFlags[q.id];
+
+        if (isAnswered) {
+          if (q.type === 'PG') pgDone++;
+          else if (q.type === 'ISIAN') isianDone++;
+          else uraianDone++;
+        }
+
+        btn.className = 'nav-num';
+        if (isRagu) btn.classList.add('ragu');
+        else if (isAnswered) btn.classList.add('answered');
+        if (idx === currentIndex) btn.classList.add('current');
+      });
+
+      document.getElementById('countPG').textContent = `${pgDone}/35`;
+      document.getElementById('countISIAN').textContent = `${isianDone}/10`;
+      document.getElementById('countURAIAN').textContent = `${uraianDone}/5`;
+      document.getElementById('totalAnsweredBadge').textContent = `${pgDone + isianDone + uraianDone} / 50 Dijawab`;
+    }
+
+    /* --------------------------------------------------------------------------
+       7. INTERACTIVE CANVAS UNTUK MENGGAMBAR LAPANGAN ROUNDERS (URAIAN NO. 3)
+       -------------------------------------------------------------------------- */
+    function initSketchPad() {
+      const canvas = document.getElementById('roundersCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#047857';
+
+      // Restore previous drawing if exists
+      if (sketchDataURL) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0);
+        img.src = sketchDataURL;
+      }
+
+      let drawing = false;
+
+      function getPos(evt) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+          x: (clientX - rect.left) * scaleX,
+          y: (clientY - rect.top) * scaleY
+        };
+      }
+
+      function startDraw(evt) {
+        drawing = true;
+        const pos = getPos(evt);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+      }
+
+      function moveDraw(evt) {
+        if (!drawing) return;
+        if (evt.cancelable) evt.preventDefault();
+        const pos = getPos(evt);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      }
+
+      function endDraw() {
+        if (!drawing) return;
+        drawing = false;
+        sketchDataURL = canvas.toDataURL('image/png');
+        // Anggap soal terjawab bila siswa menggambar sketsa
+        if (!answers['URAIAN_3']) {
+          answers['URAIAN_3'] = '[Siswa membuat sketsa gambar lapangan rounders pada papan gambar]';
+          updateNavIndicators();
+        }
+      }
+
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', moveDraw);
+      canvas.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('mouseleave', endDraw);
+
+      canvas.addEventListener('touchstart', startDraw, { passive: false });
+      canvas.addEventListener('touchmove', moveDraw, { passive: false });
+      canvas.addEventListener('touchend', endDraw);
+    }
+
+    function clearSketchPad() {
+      const canvas = document.getElementById('roundersCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      sketchDataURL = '';
+    }
+
+    function drawRoundersTemplate() {
+      const canvas = document.getElementById('roundersCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.save();
+      ctx.strokeStyle = '#047857';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(260, 28);
+      ctx.lineTo(395, 115);
+      ctx.lineTo(345, 245);
+      ctx.lineTo(175, 245);
+      ctx.lineTo(125, 115);
+      ctx.closePath();
+      ctx.stroke();
+
+      // 5 titik base
+      const pts = [[260, 28], [395, 115], [345, 245], [175, 245], [125, 115]];
+      ctx.fillStyle = '#dc2626';
+      pts.forEach(([x, y], i) => {
+        ctx.fillRect(x - 7, y - 7, 14, 14);
+      });
+      ctx.restore();
+      sketchDataURL = canvas.toDataURL('image/png');
+      if (!answers['URAIAN_3']) {
+        answers['URAIAN_3'] = '[Sketsa lapangan rounders segi lima dengan 5 base]';
+        updateNavIndicators();
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       8. CUSTOM MODAL & EXAM SUBMISSION
+       -------------------------------------------------------------------------- */
+    function confirmFinishModal() {
+      const totalDone = Object.keys(answers).filter(k => String(answers[k]).trim() !== '').length;
+      const unanswered = 50 - totalDone;
+
+      document.getElementById('modalTitle').textContent = 'Kumpulkan Jawaban Ujian?';
+      document.getElementById('modalBody').textContent = unanswered > 0
+        ? `Kamu baru menjawab ${totalDone} dari 50 soal (masih ada ${unanswered} soal belum dijawab). Apakah kamu yakin ingin menyelesaikan ujian sekarang?`
+        : 'Hebat! Semua 50 soal sudah kamu jawab. Apakah kamu yakin ingin mengumpulkan dan melihat nilaimu sekarang?';
+
+      const actions = document.getElementById('modalActions');
+      actions.innerHTML = `
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeModal()">Periksa Kembali</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeModal(); finishExam(false);">Ya, Kumpulkan</button>
+      `;
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+    }
+
+    /* --------------------------------------------------------------------------
+       9. AUTO-GRADING & SCORE CALCULATION (PG: 35, ISIAN: 20, URAIAN: 15 -> 100)
+       -------------------------------------------------------------------------- */
+    function checkIsianCorrect(q, userAns) {
+      if (!userAns) return false;
+      const clean = String(userAns).toLowerCase().trim();
+      return q.keywords.some(kw => clean.includes(kw.toLowerCase()));
+    }
+
+    function autoScoreUraian(q, userAns) {
+      if (!userAns || String(userAns).trim().length < 3) return 0;
+      const clean = String(userAns).toLowerCase();
+      let matchCount = 0;
+      q.keywords.forEach(kw => {
+        if (clean.includes(kw.toLowerCase())) matchCount++;
+      });
+      if (q.id === 'URAIAN_3' && sketchDataURL) matchCount += 2;
+      if (matchCount >= 3) return 3;
+      if (matchCount >= 1) return 2;
+      return 1;
+    }
+
+    function finishExam(isTimeUp) {
+      if (timerInterval) clearInterval(timerInterval);
+      document.getElementById('timerBox').classList.add('hidden');
+      document.getElementById('btnToggleTimer').classList.add('hidden');
+
+      // Hitung skor awal uraian otomatis
+      QUESTIONS.filter(q => q.type === 'URAIAN').forEach(q => {
+        if (uraianScores[q.id] === undefined) {
+          uraianScores[q.id] = autoScoreUraian(q, answers[q.id]);
+        }
+      });
+
+      recalculateAndRenderResults();
+      showView('result');
+    }
+
+    function recalculateAndRenderResults() {
+      let pgCorrect = 0;
+      let isianCorrect = 0;
+      let uraianTotal = 0;
+
+      const materiStats = {};
+
+      QUESTIONS.forEach(q => {
+        if (!materiStats[q.materi]) {
+          materiStats[q.materi] = { earned: 0, max: 0 };
+        }
+
+        if (q.type === 'PG') {
+          materiStats[q.materi].max += 1;
+          if (answers[q.id] === q.answer) {
+            pgCorrect++;
+            materiStats[q.materi].earned += 1;
+          }
+        } else if (q.type === 'ISIAN') {
+          materiStats[q.materi].max += 2;
+          if (checkIsianCorrect(q, answers[q.id])) {
+            isianCorrect++;
+            materiStats[q.materi].earned += 2;
+          }
+        } else if (q.type === 'URAIAN') {
+          materiStats[q.materi].max += 3;
+          const sc = Number(uraianScores[q.id] || 0);
+          uraianTotal += sc;
+          materiStats[q.materi].earned += sc;
+        }
+      });
+
+      const pgPoints = pgCorrect * 1;         // Maks 35
+      const isianPoints = isianCorrect * 2;   // Maks 20
+      const rawTotal = pgPoints + isianPoints + uraianTotal; // Maks 70
+      const finalScore = Math.round((rawTotal / 70) * 100);
+
+      document.getElementById('resStudentTitle').textContent = `${studentInfo.nama} (Absen ${studentInfo.absen})`;
+      document.getElementById('resStudentMeta').textContent = `Kelas ${studentInfo.kelas} • ${studentInfo.madrasah} • Mata Pelajaran Penjaskes`;
+      document.getElementById('resFinalScore').textContent = finalScore;
+
+      let pred = '';
+      if (finalScore >= 90) pred = 'Predikat: Mumtaz / Sangat Baik (A) — Pertahankan prestasimu!';
+      else if (finalScore >= 80) pred = 'Predikat: Jayyid Jiddan / Baik (B) — Hasil yang sangat memuaskan!';
+      else if (finalScore >= 70) pred = 'Predikat: Jayyid / Cukup Baik (C) — Sudah tuntas, terus berlatih!';
+      else pred = 'Predikat: Perlu Bimbingan (D) — Pelajari kembali pembahasan di bawah ini ya!';
+      document.getElementById('resPredicate').textContent = pred;
+
+      document.getElementById('resPGScore').textContent = `${pgPoints} / 35`;
+      document.getElementById('resPGDetail').textContent = `Benar: ${pgCorrect} soal | Salah/Kosong: ${35 - pgCorrect} soal`;
+
+      document.getElementById('resIsianScore').textContent = `${isianPoints} / 20`;
+      document.getElementById('resIsianDetail').textContent = `Benar: ${isianCorrect} soal | Salah/Kosong: ${10 - isianCorrect} soal`;
+
+      document.getElementById('resUraianScore').textContent = `${uraianTotal} / 15`;
+      document.getElementById('resRawScore').textContent = `${rawTotal} / 70`;
+
+      // Render Ringkasan Materi
+      const matList = document.getElementById('materiSummaryList');
+      matList.innerHTML = '';
+      Object.entries(materiStats).forEach(([matName, st]) => {
+        const pct = Math.round((st.earned / st.max) * 100);
+        matList.innerHTML += `
+          <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:12px;">
+            <div style="font-size:0.84rem; font-weight:700; color:var(--text-main); margin-bottom:4px;">${matName}</div>
+            <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:var(--primary-dark); font-weight:700;">
+              <span>Skor: ${st.earned}/${st.max}</span>
+              <span>${pct}%</span>
+            </div>
+            <div style="height:7px; background:#e2e8f0; border-radius:999px; margin-top:6px; overflow:hidden;">
+              <div style="width:${pct}%; height:100%; background:var(--primary);"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      renderReviewCards();
+    }
+
+    function updateManualUraianScore(qId, val) {
+      uraianScores[qId] = Number(val);
+      recalculateAndRenderResults();
+    }
+
+    function renderReviewCards() {
+      const container = document.getElementById('reviewListContainer');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      QUESTIONS.forEach(q => {
+        const card = document.createElement('div');
+        if (q.type === 'PG') {
+          const userIdx = answers[q.id];
+          const isOk = userIdx === q.answer;
+          card.className = `review-card ${isOk ? 'correct' : 'wrong'}`;
+          const userStr = userIdx !== undefined ? `${letters[userIdx]}. ${q.options[userIdx]}` : '<em>Tidak dijawab</em>';
+          const keyStr = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <strong>I. Pilihan Ganda No. ${q.num} <span style="font-size:0.78rem; color:var(--text-muted);">(${q.materi} • ${q.cog})</span></strong>
+              <span style="font-weight:800; color:${isOk ? '#059669' : '#dc2626'};">${isOk ? '✅ Benar (+1 Poin)' : '❌ Kurang Tepat (0 Poin)'}</span>
+            </div>
+            <p style="margin-bottom:8px;">${q.stem}</p>
+            <div style="font-size:0.9rem; background:#f8fafc; padding:10px 12px; border-radius:8px;">
+              <div>Jawaban Kamu: <strong>${userStr}</strong></div>
+              <div style="color:#065f46;">Kunci Jawaban: <strong>${keyStr}</strong></div>
+              <div style="color:#475569; margin-top:4px; font-size:0.85rem;">💡 Pembahasan: ${q.explanation}</div>
+            </div>
+          `;
+        } else if (q.type === 'ISIAN') {
+          const userAns = answers[q.id] || '';
+          const isOk = checkIsianCorrect(q, userAns);
+          card.className = `review-card ${isOk ? 'correct' : 'wrong'}`;
+
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <strong>II. Isian Singkat No. ${q.num} <span style="font-size:0.78rem; color:var(--text-muted);">(${q.materi} • ${q.cog})</span></strong>
+              <span style="font-weight:800; color:${isOk ? '#059669' : '#dc2626'};">${isOk ? '✅ Benar (+2 Poin)' : '❌ Kurang Tepat (0 Poin)'}</span>
+            </div>
+            <p style="margin-bottom:8px;">${q.stem}</p>
+            <div style="font-size:0.9rem; background:#f8fafc; padding:10px 12px; border-radius:8px;">
+              <div>Jawaban Kamu: <strong>${userAns ? escapeHTML(userAns) : '<em>Tidak dijawab</em>'}</strong></div>
+              <div style="color:#065f46;">Kunci Jawaban: <strong>${q.displayAnswer}</strong></div>
+              <div style="color:#475569; margin-top:4px; font-size:0.85rem;">💡 Pembahasan: ${q.explanation}</div>
+            </div>
+          `;
+        } else {
+          const userAns = answers[q.id] || '';
+          const curScore = uraianScores[q.id] ?? 0;
+          card.className = 'review-card essay';
+
+          let sketchPreview = '';
+          if (q.hasSketchPad && sketchDataURL) {
+            sketchPreview = `<div style="margin-top:8px;"><span style="font-size:0.8rem; font-weight:700;">Sketsa Siswa:</span><br><img src="${sketchDataURL}" alt="Sketsa Rounders" style="max-width:280px; border:1px solid #cbd5e1; border-radius:8px; margin-top:4px;"/></div>`;
+          }
+
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <strong>III. Uraian No. ${q.num} <span style="font-size:0.78rem; color:var(--text-muted);">(${q.materi} • ${q.cog})</span></strong>
+              <div class="no-print" style="display:flex; align-items:center; gap:6px; background:#e0f2fe; padding:4px 10px; border-radius:8px;">
+                <label style="font-size:0.8rem; font-weight:700; color:#0369a1;">Skor Rubrik:</label>
+                <select onchange="updateManualUraianScore('${q.id}', this.value)" style="padding:2px 6px; border-radius:6px; font-weight:700;">
+                  <option value="0" ${curScore === 0 ? 'selected' : ''}>0 Poin</option>
+                  <option value="1" ${curScore === 1 ? 'selected' : ''}>1 Poin</option>
+                  <option value="2" ${curScore === 2 ? 'selected' : ''}>2 Poin</option>
+                  <option value="3" ${curScore === 3 ? 'selected' : ''}>3 Poin (Maks)</option>
+                </select>
+              </div>
+            </div>
+            <p style="margin-bottom:8px;">${q.stem}</p>
+            <div style="font-size:0.9rem; background:#f8fafc; padding:10px 12px; border-radius:8px;">
+              <div>Jawaban Kamu:<br><strong>${userAns ? escapeHTML(userAns).replace(/\n/g, '<br>') : '<em>Tidak dijawab</em>'}</strong></div>
+              ${sketchPreview}
+              <div style="color:#065f46; margin-top:8px; white-space:pre-line;"><strong>Kunci Jawaban & Rubrik (Maks 3 Poin):</strong><br>${q.displayAnswer}</div>
+            </div>
+          `;
+        }
+        container.appendChild(card);
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       10. TEACHER KISI-KISI MATRIX TABLE
+       -------------------------------------------------------------------------- */
+    function buildTeacherKisiTable() {
+      const tbody = document.getElementById('teacherKisiBody');
+      tbody.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      QUESTIONS.forEach(q => {
+        const bentuk = q.type === 'PG' ? 'Pilihan Ganda' : q.type === 'ISIAN' ? 'Isian Singkat' : 'Uraian';
+        const keyText = q.type === 'PG'
+          ? `<strong>${letters[q.answer]}. ${q.options[q.answer]}</strong>`
+          : `<strong>${q.displayAnswer}</strong>`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${bentuk}</td>
+          <td style="text-align:center; font-weight:700;">${q.num}</td>
+          <td>${q.materi}</td>
+          <td>${q.indikator}</td>
+          <td style="text-align:center; font-weight:700;">${q.cog}</td>
+          <td style="white-space:pre-line;">${keyText}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /* --------------------------------------------------------------------------
+       11. EXPORT DOWNLOAD (.TXT & .CSV) & RESET
+       -------------------------------------------------------------------------- */
+    function downloadTXT() {
+      const score = document.getElementById('resFinalScore').textContent;
+      const raw = document.getElementById('resRawScore').textContent;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let lines = [
+        '====================================================================',
+        'REKAP HASIL ASESMEN SUMATIF AKHIR SEMESTER (ASAS) GASAL 2026/2027',
+        'LP MA\'ARIF NU KABUPATEN KUDUS - MATA PELAJARAN PENJASKES KELAS 4',
+        '====================================================================',
+        `Nama Siswa : ${studentInfo.nama}`,
+        `No. Absen  : ${studentInfo.absen}`,
+        `Kelas      : ${studentInfo.kelas}`,
+        `Madrasah   : ${studentInfo.madrasah}`,
+        `Skor Mentah: ${raw}`,
+        `Nilai Akhir: ${score} / 100`,
+        '--------------------------------------------------------------------',
+        'RINCIAN JAWABAN SISWA:',
+        ''
+      ];
+
+      QUESTIONS.forEach(q => {
+        if (q.type === 'PG') {
+          const u = answers[q.id];
+          const uStr = u !== undefined ? `${letters[u]}. ${q.options[u]}` : '(Kosong)';
+          const st = u === q.answer ? 'BENAR' : 'SALAH';
+          lines.push(`[PG No.${q.num}] Status: ${st} | Jawab: ${uStr} | Kunci: ${letters[q.answer]}`);
+        } else if (q.type === 'ISIAN') {
+          const u = answers[q.id] || '(Kosong)';
+          const st = checkIsianCorrect(q, answers[q.id]) ? 'BENAR' : 'SALAH';
+          lines.push(`[Isian No.${q.num}] Status: ${st} | Jawab: ${u} | Kunci: ${q.displayAnswer}`);
+        } else {
+          const u = answers[q.id] || '(Kosong)';
+          lines.push(`[Uraian No.${q.num}] Skor: ${uraianScores[q.id] || 0}/3 | Jawab: ${u}`);
+        }
+      });
+
+      triggerDownload(lines.join('\n'), `Hasil_ASAS_Penjaskes_Kls4_${studentInfo.nama.replace(/\s+/g, '_')}.txt`, 'text/plain;charset=utf-8');
+    }
+
+    function downloadCSV() {
+      const score = document.getElementById('resFinalScore').textContent;
+      const pg = document.getElementById('resPGScore').textContent;
+      const isian = document.getElementById('resIsianScore').textContent;
+      const uraian = document.getElementById('resUraianScore').textContent;
+
+      const header = 'Nama Siswa,No Absen,Kelas,Madrasah,Skor PG,Skor Isian,Skor Uraian,Nilai Akhir\n';
+      const row = `"${studentInfo.nama}","${studentInfo.absen}","${studentInfo.kelas}","${studentInfo.madrasah}","${pg}","${isian}","${uraian}","${score}"\n`;
+      triggerDownload(header + row, `Rekap_Nilai_Penjaskes_${studentInfo.nama.replace(/\s+/g, '_')}.csv`, 'text/csv;charset=utf-8');
+    }
+
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function resetApp() {
+      answers = {};
+      raguFlags = {};
+      uraianScores = {};
+      sketchDataURL = '';
+      timerSeconds = 90 * 60;
+      isTimerPaused = false;
+      document.getElementById('studentBadge').classList.add('hidden');
+      document.getElementById('timerBox').classList.add('hidden');
+      document.getElementById('btnToggleTimer').classList.add('hidden');
+      showView('welcome');
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
